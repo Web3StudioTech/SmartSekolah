@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>SmartSekolah — Sekolah Pintar, Pengurusan Mudah</title>
+<meta name="description" content="All-in-one school management SaaS for primary, secondary and high schools in Malaysia & Singapore.">
+<link rel="manifest" href="data:application/json,{}">
+<meta name="theme-color" content="#132A46">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#132A46; --navy-2:#1E3E63; --navy-3:#0C1E33;
+  --gold:#D4A72C; --gold-2:#F0CB5C; --gold-ink:#6B4E00;
+  --paper:#F3F6FA; --card:#FFFFFF;
+  --ink:#152238; --muted:#5C6B82; --muted-2:#8A97AB;
+  --green:#2F9E58; --green-bg:#E6F6EC;
+  --red:#D6484A; --red-bg:#FCEAEA;
+  --amber:#C98A1A; --amber-bg:#FBF1DE;
+  --sky:#3E7CB1; --sky-bg:#E9F2F9;
+  --border:#E1E7EF; --border-2:#EDF1F6;
+  --shadow-sm:0 1px 2px rgba(19,42,70,.06);
+  --shadow-md:0 6px 20px rgba(19,42,70,.10);
+  --shadow-lg:0 18px 50px rgba(19,42,70,.16);
+  --r-sm:10px; --r-md:14px; --r-lg:20px;
+  --font-display:'Fredoka',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{font-family:var(--font-body); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-.01em;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit; font-size:14px;}
+img{max-width:100%; display:block;}
+::selection{background:var(--gold-2); color:var(--navy-3);}
+.hidden{display:none !important;}
+.mono{font-family:var(--font-mono);}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#C7D2E0; border-radius:10px;}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:11px; border:1px solid transparent; font-weight:600; font-size:14px; transition:.15s ease; white-space:nowrap;}
+.btn-primary{background:var(--navy); color:#fff;}
+.btn-primary:hover{background:var(--navy-2); transform:translateY(-1px); box-shadow:var(--shadow-md);}
+.btn-gold{background:var(--gold); color:var(--navy-3);}
+.btn-gold:hover{background:var(--gold-2); transform:translateY(-1px); box-shadow:var(--shadow-md);}
+.btn-ghost{background:transparent; border-color:var(--border); color:var(--ink);}
+.btn-ghost:hover{background:var(--border-2);}
+.btn-danger{background:var(--red-bg); color:var(--red); border-color:#F3CFCF;}
+.btn-danger:hover{background:#F8DADA;}
+.btn-sm{padding:7px 13px; font-size:12.5px; border-radius:9px;}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none !important;}
+.btn-icon{width:36px; height:36px; padding:0; border-radius:10px;}
+
+/* ---------- layout: landing ---------- */
+.landing-nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:16px 5%; background:rgba(243,246,250,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-2);}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--navy);}
+.brand-badge{width:34px; height:34px; border-radius:9px; background:linear-gradient(145deg,var(--gold-2),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; color:var(--navy-3); font-size:16px; box-shadow:var(--shadow-sm);}
+.nav-links{display:flex; align-items:center; gap:28px;}
+.nav-links a{font-size:14px; font-weight:600; color:var(--muted);}
+.nav-links a:hover{color:var(--navy);}
+.lang-switch{display:flex; gap:2px; background:#fff; border:1px solid var(--border); border-radius:20px; padding:3px;}
+.lang-switch button{padding:5px 11px; border-radius:16px; font-size:12px; font-weight:700; color:var(--muted-2); background:transparent;}
+.lang-switch button.active{background:var(--navy); color:#fff;}
+
+.hero{padding:170px 5% 90px; display:grid; grid-template-columns:1.05fr .95fr; gap:50px; align-items:center; max-width:1280px; margin:0 auto; position:relative;}
+.hero-eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--sky-bg); color:var(--sky); font-weight:700; font-size:12.5px; padding:7px 14px; border-radius:20px; margin-bottom:20px;}
+.hero h1{font-size:clamp(34px,4.6vw,58px); line-height:1.05; color:var(--navy-3); margin-bottom:20px;}
+.hero h1 em{font-style:normal; color:var(--gold);}
+.hero p.lead{font-size:17px; color:var(--muted); max-width:520px; line-height:1.65; margin-bottom:30px;}
+.hero-ctas{display:flex; gap:12px; margin-bottom:34px;}
+.hero-stats{display:flex; gap:34px;}
+.hero-stats div b{display:block; font-family:var(--font-display); font-size:24px; color:var(--navy);}
+.hero-stats div span{font-size:12.5px; color:var(--muted-2);}
+
+/* signature: report-card stamp */
+.stamp{position:relative; width:150px; height:150px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-direction:column; color:#fff; font-family:var(--font-display); box-shadow:var(--shadow-lg); flex-shrink:0;}
+.stamp::before{content:''; position:absolute; inset:8px; border-radius:50%; border:2px dashed rgba(255,255,255,.55);}
+.stamp b{font-size:34px; line-height:1;}
+.stamp span{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin-top:4px;}
+.stamp.navy{background:radial-gradient(circle at 32% 28%,var(--navy-2),var(--navy-3) 72%);}
+.stamp.gold{background:radial-gradient(circle at 32% 28%,var(--gold-2),var(--gold) 72%); color:var(--navy-3);}
+.stamp.green{background:radial-gradient(circle at 32% 28%,#57C27E,var(--green) 72%);}
+.stamp.sm{width:64px; height:64px;}
+.stamp.sm b{font-size:17px;} .stamp.sm span{font-size:7px; margin-top:1px;}
+.stamp.md{width:92px; height:92px;}
+.stamp.md b{font-size:22px;} .stamp.md span{font-size:8.5px;}
+
+.hero-visual{position:relative; background:var(--card); border-radius:var(--r-lg); box-shadow:var(--shadow-lg); padding:26px; border:1px solid var(--border-2);}
+.hero-visual .rc-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:2px dashed var(--border);}
+.hero-visual .rc-head h4{font-size:15px;}
+.hero-visual .rc-head span{font-size:11px; color:var(--muted-2);}
+.rc-row{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border-2); font-size:13px;}
+.rc-row b{color:var(--navy);}
+.grade-pill{font-family:var(--font-mono); font-weight:700; font-size:12px; padding:3px 10px; border-radius:7px;}
+.grade-pill.a{background:var(--green-bg); color:var(--green);}
+.grade-pill.b{background:var(--sky-bg); color:var(--sky);}
+.grade-pill.c{background:var(--amber-bg); color:var(--amber);}
+
+.section{padding:90px 5%; max-width:1280px; margin:0 auto;}
+.section-head{text-align:center; max-width:600px; margin:0 auto 54px;}
+.section-head .eyebrow{color:var(--gold-ink); background:var(--amber-bg); font-weight:700; font-size:12px; padding:6px 13px; border-radius:16px; display:inline-block; margin-bottom:14px;}
+.section-head h2{font-size:clamp(26px,3.4vw,38px); color:var(--navy-3); margin-bottom:12px;}
+.section-head p{color:var(--muted); font-size:15.5px; line-height:1.6;}
+
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+.feature-card{background:var(--card); border:1px solid var(--border-2); border-radius:var(--r-md); padding:28px; transition:.2s;}
+.feature-card:hover{box-shadow:var(--shadow-md); transform:translateY(-3px); border-color:var(--border);}
+.feature-card .fi{width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:20px;}
+.feature-card h3{font-size:16.5px; margin-bottom:8px; color:var(--navy-3);}
+.feature-card p{font-size:13.5px; color:var(--muted); line-height:1.6;}
+
+.tier-card{background:var(--card); border:1.5px solid var(--border); border-radius:var(--r-lg); padding:30px; position:relative;}
+.tier-card.pop{border-color:var(--gold); box-shadow:var(--shadow-md);}
+.tier-tag{position:absolute; top:-13px; right:24px; background:var(--gold); color:var(--navy-3); font-size:11px; font-weight:700; padding:4px 12px; border-radius:12px;}
+.tier-card h3{font-size:17px; margin-bottom:4px;}
+.tier-card .price{font-family:var(--font-display); font-size:32px; color:var(--navy); margin:14px 0 4px;}
+.tier-card .price span{font-size:13px; font-weight:400; color:var(--muted-2); font-family:var(--font-body);}
+.tier-list{margin:20px 0 24px; display:flex; flex-direction:column; gap:10px;}
+.tier-list li{list-style:none; display:flex; gap:9px; font-size:13.5px; color:var(--muted);}
+.tier-list li::before{content:'✓'; color:var(--green); font-weight:700;}
+
+.levels-strip{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+.level-chip{display:flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--border); padding:10px 18px; border-radius:30px; font-size:13.5px; font-weight:600; color:var(--navy);}
+.level-chip .dot{width:8px; height:8px; border-radius:50%;}
+
+footer.site{background:var(--navy-3); color:#B8C4D6; padding:60px 5% 30px;}
+footer.site .fgrid{max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.08);}
+footer.site h5{color:#fff; font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px;}
+footer.site a{display:block; font-size:13.5px; margin-bottom:10px; color:#B8C4D6;}
+footer.site a:hover{color:var(--gold-2);}
+footer.site .fbottom{max-width:1280px; margin:20px auto 0; display:flex; justify-content:space-between; font-size:12.5px; color:#7C8AA0;}
+
+/* ---------- auth ---------- */
+.auth-wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,var(--navy-3),var(--navy) 60%); padding:20px;}
+.auth-card{background:#fff; width:420px; max-width:100%; border-radius:var(--r-lg); padding:38px; box-shadow:var(--shadow-lg);}
+.auth-card .brand{justify-content:center; margin-bottom:22px;}
+.auth-tabs{display:flex; background:var(--paper); border-radius:11px; padding:4px; margin-bottom:22px;}
+.auth-tabs button{flex:1; padding:9px; border-radius:8px; font-weight:600; font-size:13.5px; color:var(--muted); background:transparent;}
+.auth-tabs button.active{background:#fff; color:var(--navy); box-shadow:var(--shadow-sm);}
+.field{margin-bottom:16px;}
+.field label{display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; background:#fff; transition:.15s;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--sky);}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.demo-box{margin-top:18px; padding:13px; background:var(--sky-bg); border-radius:10px; font-size:12px; color:var(--sky); line-height:1.7;}
+.demo-box b{cursor:pointer; text-decoration:underline;}
+.auth-err{background:var(--red-bg); color:var(--red); font-size:12.5px; padding:10px 12px; border-radius:9px; margin-bottom:14px;}
+.back-home{position:fixed; top:22px; left:22px; color:#fff; font-size:13px; font-weight:600; opacity:.85;}
+
+/* ---------- app shell ---------- */
+.app{display:none; height:100vh; overflow:hidden;}
+.app.active{display:flex;}
+.sidebar{width:246px; background:var(--navy-3); color:#B8C4D6; display:flex; flex-direction:column; flex-shrink:0;}
+.sidebar .brand{color:#fff; padding:20px 20px 16px;}
+.side-role{padding:0 20px 16px; font-size:11.5px; color:#7C8AA0; text-transform:uppercase; letter-spacing:.08em;}
+.side-nav{flex:1; overflow-y:auto; padding:6px 12px;}
+.side-link{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:600; color:#B8C4D6; margin-bottom:2px;}
+.side-link .ic{width:18px; text-align:center; font-size:15px;}
+.side-link:hover{background:rgba(255,255,255,.06); color:#fff;}
+.side-link.active{background:var(--gold); color:var(--navy-3);}
+.side-foot{padding:14px 20px; border-top:1px solid rgba(255,255,255,.08); display:flex; align-items:center; gap:10px;}
+.avatar{width:34px; height:34px; border-radius:9px; background:var(--sky); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0;}
+.side-foot .who{flex:1; min-width:0;}
+.side-foot .who b{display:block; font-size:12.5px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.side-foot .who span{font-size:11px; color:#7C8AA0;}
+.side-foot button{background:transparent; color:#7C8AA0; font-size:16px;}
+.side-foot button:hover{color:#fff;}
+
+.main{flex:1; display:flex; flex-direction:column; overflow:hidden;}
+.topbar{height:64px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 26px; flex-shrink:0;}
+.topbar .school-name{font-family:var(--font-display); font-weight:600; font-size:15.5px; color:var(--navy);}
+.topbar .school-name span{display:block; font-family:var(--font-body); font-weight:400; font-size:11.5px; color:var(--muted-2);}
+.topbar-right{display:flex; align-items:center; gap:14px;}
+.content{flex:1; overflow-y:auto; padding:26px 30px 50px;}
+
+.page-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px; gap:14px; flex-wrap:wrap;}
+.page-head h1{font-size:23px; color:var(--navy-3);}
+.page-head .sub{font-size:13px; color:var(--muted); margin-top:3px;}
+.page-head .actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+.kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px;}
+.kpi{background:#fff; border:1px solid var(--border-2); border-radius:var(--r-md); padding:18px 20px; display:flex; align-items:center; gap:14px;}
+.kpi .kicon{width:44px; height:44px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+.kpi .kval{font-family:var(--font-display); font-size:22px; color:var(--navy-3); line-height:1.1;}
+.kpi .klabel{font-size:11.5px; color:var(--muted-2); margin-top:2px;}
+.kpi .ktrend{font-size:11px; font-weight:700; margin-top:3px;}
+.ktrend.up{color:var(--green);} .ktrend.down{color:var(--red);}
+
+.panel{background:#fff; border:1px solid var(--border-2); border-radius:var(--r-md); padding:22px; margin-bottom:20px;}
+.panel h3{font-size:15px; margin-bottom:16px; color:var(--navy-3);}
+.two-col{display:grid; grid-template-columns:1.4fr 1fr; gap:20px;}
+
+.tabs{display:flex; gap:4px; background:var(--paper); border-radius:11px; padding:4px; margin-bottom:20px; width:fit-content; overflow-x:auto;}
+.tabs .tab{padding:9px 17px; border-radius:8px; font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap;}
+.tabs .tab.active{background:#fff; color:var(--navy); box-shadow:var(--shadow-sm);}
+
+table.data-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+.data-table th{text-align:left; padding:10px 12px; color:var(--muted-2); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; border-bottom:2px solid var(--border-2); font-weight:700;}
+.data-table td{padding:12px; border-bottom:1px solid var(--border-2); vertical-align:middle;}
+.data-table tr:hover td{background:var(--paper);}
+.chip{display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:16px; font-size:11.5px; font-weight:700;}
+.chip.green{background:var(--green-bg); color:var(--green);}
+.chip.red{background:var(--red-bg); color:var(--red);}
+.chip.amber{background:var(--amber-bg); color:var(--amber);}
+.chip.sky{background:var(--sky-bg); color:var(--sky);}
+.chip.grey{background:var(--border-2); color:var(--muted);}
+
+.search-bar{display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;}
+.search-bar input,.search-bar select{padding:9px 13px; border:1.5px solid var(--border); border-radius:9px; font-size:13px;}
+.search-bar input{flex:1; min-width:180px;}
+
+.empty-state{text-align:center; padding:60px 20px; color:var(--muted-2);}
+.empty-state .ico{font-size:38px; margin-bottom:14px;}
+.empty-state h4{font-size:15px; color:var(--muted); margin-bottom:6px;}
+.empty-state p{font-size:13px; max-width:340px; margin:0 auto;}
+
+.modal-bg{position:fixed; inset:0; background:rgba(19,42,70,.45); display:none; align-items:center; justify-content:center; z-index:200; padding:20px;}
+.modal-bg.active{display:flex;}
+.modal{background:#fff; border-radius:var(--r-lg); width:560px; max-width:100%; max-height:88vh; overflow-y:auto; box-shadow:var(--shadow-lg);}
+.modal.wide{width:760px;}
+.modal-head{display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--border-2); position:sticky; top:0; background:#fff;}
+.modal-head h3{font-size:16.5px;}
+.modal-head button{background:transparent; font-size:20px; color:var(--muted-2); width:30px; height:30px;}
+.modal-body{padding:22px 24px;}
+.modal-foot{padding:16px 24px; border-top:1px solid var(--border-2); display:flex; justify-content:flex-end; gap:10px; position:sticky; bottom:0; background:#fff;}
+
+.toast-wrap{position:fixed; bottom:22px; right:22px; z-index:300; display:flex; flex-direction:column; gap:10px;}
+.toast{background:var(--navy-3); color:#fff; padding:13px 18px; border-radius:11px; font-size:13.5px; font-weight:600; box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:10px; animation:toastin .25s ease;}
+.toast.ok{background:var(--green);} .toast.err{background:var(--red);}
+@keyframes toastin{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+.att-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+.att-item{border:1.5px solid var(--border); border-radius:11px; padding:11px 13px; display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.att-item .name{font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.att-status{display:flex; gap:4px;}
+.att-status button{width:26px; height:26px; border-radius:7px; font-size:11px; font-weight:700; border:1.5px solid var(--border); background:#fff; color:var(--muted-2);}
+.att-status button.p.on{background:var(--green); border-color:var(--green); color:#fff;}
+.att-status button.a.on{background:var(--red); border-color:var(--red); color:#fff;}
+.att-status button.l.on{background:var(--amber); border-color:var(--amber); color:#fff;}
+
+.tt-grid{display:grid; grid-template-columns:70px repeat(5,1fr); gap:6px; font-size:12px;}
+.tt-cell{background:#fff; border:1px solid var(--border-2); border-radius:8px; padding:8px 6px; text-align:center;}
+.tt-cell.head{background:transparent; border:none; font-weight:700; color:var(--muted-2); font-size:11px; text-transform:uppercase;}
+.tt-cell.time{background:transparent; border:none; color:var(--muted-2); font-size:11px; display:flex; align-items:center; justify-content:center;}
+.tt-cell.filled{background:var(--sky-bg); color:var(--sky); font-weight:600;}
+.tt-cell.filled small{display:block; color:var(--muted-2); font-weight:400; font-size:10px;}
+
+.progress-bar{height:8px; background:var(--border-2); border-radius:6px; overflow:hidden;}
+.progress-bar > div{height:100%; border-radius:6px;}
+
+.rc-subject-row{display:grid; grid-template-columns:1.6fr .7fr .7fr 1fr; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-2); font-size:13px;}
+.rc-subject-row.head{color:var(--muted-2); font-size:11px; text-transform:uppercase; font-weight:700;}
+
+.ai-fab{position:fixed; bottom:24px; right:24px; width:56px; height:56px; border-radius:50%; background:var(--gold); box-shadow:var(--shadow-lg); display:flex; align-items:center; justify-content:center; font-size:24px; z-index:150; border:none;}
+.ai-panel{position:fixed; bottom:92px; right:24px; width:340px; max-height:460px; background:#fff; border-radius:var(--r-lg); box-shadow:var(--shadow-lg); z-index:150; display:none; flex-direction:column; overflow:hidden;}
+.ai-panel.active{display:flex;}
+.ai-head{background:var(--navy-3); color:#fff; padding:14px 18px; font-weight:700; font-size:13.5px; display:flex; justify-content:space-between; align-items:center;}
+.ai-body{flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px;}
+.ai-msg{max-width:85%; padding:9px 13px; border-radius:12px; font-size:12.5px; line-height:1.5;}
+.ai-msg.bot{background:var(--paper); align-self:flex-start; border-bottom-left-radius:3px;}
+.ai-msg.me{background:var(--navy); color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
+.ai-chips{display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 12px;}
+.ai-chip{font-size:11px; background:var(--sky-bg); color:var(--sky); padding:5px 10px; border-radius:12px; font-weight:600;}
+.ai-input{display:flex; border-top:1px solid var(--border-2); padding:10px;}
+.ai-input input{flex:1; border:none; font-size:12.5px; padding:6px;}
+.ai-input button{background:var(--navy); color:#fff; width:32px; height:32px; border-radius:8px; margin-left:6px;}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr; padding-top:130px;}
+  .grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}
+  footer.site .fgrid{grid-template-columns:1fr 1fr;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:640px){
+  .sidebar{position:fixed; left:-260px; top:0; bottom:0; z-index:100; transition:.25s;}
+  .sidebar.open{left:0;}
+  .grid-3,.grid-4,.kpi-row{grid-template-columns:1fr 1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .modal,.modal.wide{width:100%;}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important;}}
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<div id="view-landing" class="view">
+  <nav class="landing-nav">
+    <div class="brand"><div class="brand-badge">SS</div><span data-i18n="brand">SmartSekolah</span></div>
+    <div class="nav-links">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#levels" data-i18n="nav_levels">School Levels</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#" onclick="goAuth('login')" data-i18n="nav_login">Log In</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="lang-switch">
+        <button onclick="setLang('en')" data-lang-btn="en">EN</button>
+        <button onclick="setLang('bm')" data-lang-btn="bm">BM</button>
+        <button onclick="setLang('zh')" data-lang-btn="zh">中文</button>
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="goAuth('signup')" data-i18n="nav_trial">Start Free Trial</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="hero-eyebrow">🇲🇾 🇸🇬 <span data-i18n="hero_eyebrow">Built for Malaysian &amp; Singapore Schools</span></div>
+      <h1 data-i18n="hero_h1">One platform to run your <em>whole school</em> — from Primary 1 to SPM &amp; beyond.</h1>
+      <p class="lead" data-i18n="hero_lead">Attendance, report cards, timetables, fees and school-wide announcements — for Admins, Teachers and Students, in one simple app. No training required.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="goAuth('signup')" data-i18n="hero_cta1">Start Free Trial</button>
+        <button class="btn btn-ghost" onclick="goAuth('login')" data-i18n="hero_cta2">See Demo Login</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>3</b><span data-i18n="stat1">Portals — Admin, Teacher, Student</span></div>
+        <div><b>BM · EN · 中文</b><span data-i18n="stat2">Fully trilingual</span></div>
+        <div><b>MYR/SGD</b><span data-i18n="stat3">Built for local fees &amp; billing</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="rc-head">
+        <div><h4 data-i18n="rc_title">Term 2 Report Card</h4><span>Nur Aisyah binti Rahman · Year 5 Cempaka</span></div>
+        <div class="stamp gold sm"><b>A</b><span data-i18n="rc_overall">Overall</span></div>
+      </div>
+      <div class="rc-row"><span>Bahasa Melayu</span><span class="grade-pill a">A</span></div>
+      <div class="rc-row"><span>English</span><span class="grade-pill a">A+</span></div>
+      <div class="rc-row"><span>Mathematics</span><span class="grade-pill b">B+</span></div>
+      <div class="rc-row"><span>Science</span><span class="grade-pill a">A</span></div>
+      <div class="rc-row"><span data-i18n="rc_attendance">Attendance</span><span class="grade-pill c">96%</span></div>
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <div class="stamp navy sm" style="width:auto; height:auto; border-radius:10px; flex-direction:row; padding:8px 12px; gap:6px;"><span style="margin:0; font-size:11px;">🔥 18-day streak</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="levels">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="levels_eyebrow">One App, Every Level</span>
+      <h2 data-i18n="levels_h2">Built for how Malaysian &amp; Singapore schools actually run</h2>
+      <p data-i18n="levels_p">Whether you run a national primary school, a secondary school preparing for SPM, or a Singapore secondary preparing for O-Levels — SmartSekolah adapts to your grading system, terms and language of instruction.</p>
+    </div>
+    <div class="levels-strip">
+      <div class="level-chip"><span class="dot" style="background:var(--sky)"></span> <span data-i18n="lv1">Primary / Sekolah Rendah (Y1–Y6)</span></div>
+      <div class="level-chip"><span class="dot" style="background:var(--green)"></span> <span data-i18n="lv2">Secondary / Sekolah Menengah (F1–F5)</span></div>
+      <div class="level-chip"><span class="dot" style="background:var(--gold)"></span> <span data-i18n="lv3">High School / Pre-U &amp; O/A-Level (SG)</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="feat_eyebrow">All-In-One</span>
+      <h2 data-i18n="feat_h2">Every module a school office actually needs</h2>
+      <p data-i18n="feat_p">No more juggling Excel sheets, WhatsApp groups and paper forms.</p>
+    </div>
+    <div class="grid-3" id="featureGrid"></div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="price_eyebrow">Simple Pricing</span>
+      <h2 data-i18n="price_h2">Priced for schools, not enterprises</h2>
+      <p data-i18n="price_p">Per-school monthly subscription. Cancel anytime.</p>
+    </div>
+    <div class="grid-3" id="pricingGrid"></div>
+  </section>
+
+  <section class="section" style="text-align:center; padding-top:20px;">
+    <h2 style="margin-bottom:16px;" data-i18n="cta_h2">Ready to modernise your school office?</h2>
+    <button class="btn btn-primary" style="padding:14px 30px;" onclick="goAuth('signup')" data-i18n="hero_cta1">Start Free Trial</button>
+  </section>
+
+  <footer class="site">
+    <div class="fgrid">
+      <div>
+        <div class="brand" style="color:#fff; margin-bottom:14px;"><div class="brand-badge">SS</div>SmartSekolah</div>
+        <p style="font-size:13px; line-height:1.7; max-width:280px;" data-i18n="foot_desc">All-in-one school management SaaS for primary, secondary and high schools across Malaysia &amp; Singapore.</p>
+      </div>
+      <div><h5 data-i18n="foot_product">Product</h5><a href="#features" data-i18n="nav_features">Features</a><a href="#pricing" data-i18n="nav_pricing">Pricing</a><a href="#" onclick="goAuth('login')" data-i18n="nav_login">Log In</a></div>
+      <div><h5 data-i18n="foot_levels">School Levels</h5><a data-i18n="lv1">Primary</a><a data-i18n="lv2">Secondary</a><a data-i18n="lv3">High School / Pre-U</a></div>
+      <div><h5 data-i18n="foot_company">Web3StudioTech</h5><a>Nexora</a><a>Fitloop</a><a>VisionWare</a></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Web3StudioTech. All rights reserved.</span><span data-i18n="foot_tag">Made for Malaysia 🇲🇾 &amp; Singapore 🇸🇬</span></div>
+  </footer>
+</div>
+<!-- ================= AUTH ================= -->
+<div id="view-auth" class="view hidden">
+  <a class="back-home" href="#" onclick="goLanding()">← <span data-i18n="back_home">Back to home</span></a>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand"><div class="brand-badge">SS</div>SmartSekolah</div>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" onclick="setAuthTab('login')" data-i18n="login">Log In</button>
+        <button id="tabSignup" onclick="setAuthTab('signup')" data-i18n="signup">Sign Up School</button>
+      </div>
+      <div id="authError" class="auth-err hidden"></div>
+
+      <form id="loginForm" onsubmit="return doLogin(event)">
+        <div class="field"><label data-i18n="email">Email</label><input type="email" id="loginEmail" required placeholder="admin@sktamanharmoni.edu.my"></div>
+        <div class="field"><label data-i18n="password">Password</label><input type="password" id="loginPassword" required placeholder="••••••••"></div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="login_btn">Log In</button>
+        <div class="demo-box">
+          <b data-i18n="demo_title">Demo accounts (tap to autofill):</b><br>
+          <b onclick="fillDemo('admin@sktamanharmoni.edu.my','demo1234')">Admin</b> · admin@sktamanharmoni.edu.my<br>
+          <b onclick="fillDemo('teacher@sktamanharmoni.edu.my','demo1234')">Teacher</b> · teacher@sktamanharmoni.edu.my<br>
+          <b onclick="fillDemo('student@sktamanharmoni.edu.my','demo1234')">Student</b> · student@sktamanharmoni.edu.my<br>
+          <span style="opacity:.75">Password for all: demo1234</span>
+        </div>
+      </form>
+
+      <form id="signupForm" class="hidden" onsubmit="return doSignup(event)">
+        <div class="field"><label data-i18n="school_name">School Name</label><input type="text" id="suSchoolName" required placeholder="SMK Bukit Idaman"></div>
+        <div class="field-row">
+          <div class="field"><label data-i18n="school_level">Level</label>
+            <select id="suSchoolLevel">
+              <option value="primary" data-i18n="lv1">Primary</option>
+              <option value="secondary" data-i18n="lv2">Secondary</option>
+              <option value="high" data-i18n="lv3">High School / Pre-U</option>
+              <option value="combined" data-i18n="lv_combined">Combined</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="country">Country</label>
+            <select id="suCountry"><option value="MY">Malaysia</option><option value="SG">Singapore</option></select>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="your_name">Your Name (Admin)</label><input type="text" id="suName" required placeholder="Puan Zarina"></div>
+        <div class="field"><label data-i18n="email">Email</label><input type="email" id="suEmail" required placeholder="admin@yourschool.edu.my"></div>
+        <div class="field"><label data-i18n="password">Password</label><input type="password" id="suPassword" required placeholder="Min. 6 characters"></div>
+        <button class="btn btn-gold btn-block" type="submit" data-i18n="signup_btn">Create School Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- ================= APP SHELL ================= -->
+<div id="view-app" class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-badge">SS</div>SmartSekolah</div>
+    <div class="side-role" id="sideRole">Admin Portal</div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="avatar" id="avatarInit">A</div>
+      <div class="who"><b id="whoName">—</b><span id="whoRole">—</span></div>
+      <button onclick="doLogout()" title="Log out">⏻</button>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="btn-icon btn-ghost" style="display:none;" id="hamburgerBtn" onclick="toggleSidebar()">☰</button>
+        <div class="school-name" id="topSchoolName">School Name<span id="topSchoolMeta">Level · Country</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switch">
+          <button onclick="setLang('en')" data-lang-btn="en">EN</button>
+          <button onclick="setLang('bm')" data-lang-btn="bm">BM</button>
+          <button onclick="setLang('zh')" data-lang-btn="zh">中文</button>
+        </div>
+      </div>
+    </div>
+    <div class="content" id="pageContent"></div>
+  </div>
+</div>
+
+<!-- ================= MODAL / TOAST / AI ================= -->
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<button class="ai-fab" id="aiFab" onclick="toggleAI()">🤖</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head"><span>✦ SmartSekolah Assistant</span><button onclick="toggleAI()" style="background:transparent;color:#fff;">✕</button></div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-chips" id="aiChips"></div>
+  <div class="ai-input"><input id="aiInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')aiSend()"><button onclick="aiSend()">➤</button></div>
+</div>
+<script>
+/* ============================================================
+   I18N — EN / BM / ZH
+   ============================================================ */
+const LANG_STRINGS = {
+en:{
+brand:"SmartSekolah", nav_features:"Features", nav_levels:"School Levels", nav_pricing:"Pricing", nav_login:"Log In", nav_trial:"Start Free Trial",
+hero_eyebrow:"Built for Malaysian & Singapore Schools",
+hero_h1:'One platform to run your <em>whole school</em> — from Primary 1 to SPM &amp; beyond.',
+hero_lead:"Attendance, report cards, timetables, fees and school-wide announcements — for Admins, Teachers and Students, in one simple app. No training required.",
+hero_cta1:"Start Free Trial", hero_cta2:"See Demo Login",
+stat1:"Portals — Admin, Teacher, Student", stat2:"Fully trilingual", stat3:"Built for local fees & billing",
+rc_title:"Term 2 Report Card", rc_overall:"Overall", rc_attendance:"Attendance",
+levels_eyebrow:"One App, Every Level", levels_h2:"Built for how Malaysian & Singapore schools actually run",
+levels_p:"Whether you run a national primary school, a secondary school preparing for SPM, or a Singapore secondary preparing for O-Levels — SmartSekolah adapts to your grading system, terms and language of instruction.",
+lv1:"Primary / Sekolah Rendah (Y1–Y6)", lv2:"Secondary / Sekolah Menengah (F1–F5)", lv3:"High School / Pre-U & O/A-Level (SG)", lv_combined:"Combined",
+feat_eyebrow:"All-In-One", feat_h2:"Every module a school office actually needs", feat_p:"No more juggling Excel sheets, WhatsApp groups and paper forms.",
+price_eyebrow:"Simple Pricing", price_h2:"Priced for schools, not enterprises", price_p:"Per-school monthly subscription. Cancel anytime.",
+cta_h2:"Ready to modernise your school office?",
+foot_desc:"All-in-one school management SaaS for primary, secondary and high schools across Malaysia & Singapore.",
+foot_product:"Product", foot_levels:"School Levels", foot_company:"Web3StudioTech", foot_tag:"Made for Malaysia 🇲🇾 & Singapore 🇸🇬",
+back_home:"Back to home", login:"Log In", signup:"Sign Up School", email:"Email", password:"Password", login_btn:"Log In",
+demo_title:"Demo accounts (tap to autofill):", school_name:"School Name", school_level:"Level", country:"Country",
+your_name:"Your Name (Admin)", signup_btn:"Create School Account",
+nav_dashboard:"Dashboard", nav_students:"Students", nav_teachers:"Teachers & Classes", nav_attendance:"Attendance",
+nav_grades:"Grades & Exams", nav_timetable:"Timetable", nav_fees:"Fees & Billing", nav_announce:"Announcements",
+nav_settings:"Settings", nav_myclasses:"My Classes", nav_homework:"Homework", nav_profile:"My Profile", nav_reportcard:"Report Card"
+},
+bm:{
+brand:"SmartSekolah", nav_features:"Ciri-ciri", nav_levels:"Peringkat Sekolah", nav_pricing:"Harga", nav_login:"Log Masuk", nav_trial:"Mula Percubaan Percuma",
+hero_eyebrow:"Direka Untuk Sekolah Malaysia & Singapura",
+hero_h1:'Satu platform untuk urus <em>seluruh sekolah</em> anda — dari Tahun 1 hingga SPM &amp; seterusnya.',
+hero_lead:"Kehadiran, kad laporan, jadual waktu, yuran dan pengumuman sekolah — untuk Admin, Guru dan Pelajar, dalam satu aplikasi mudah. Tiada latihan diperlukan.",
+hero_cta1:"Mula Percubaan Percuma", hero_cta2:"Lihat Log Masuk Demo",
+stat1:"Portal — Admin, Guru, Pelajar", stat2:"Sepenuhnya trilingual", stat3:"Direka untuk yuran & bil tempatan",
+rc_title:"Kad Laporan Penggal 2", rc_overall:"Keseluruhan", rc_attendance:"Kehadiran",
+levels_eyebrow:"Satu Aplikasi, Semua Peringkat", levels_h2:"Direka mengikut cara sekolah Malaysia & Singapura beroperasi",
+levels_p:"Sama ada anda menguruskan sekolah rendah kebangsaan, sekolah menengah bersedia untuk SPM, atau sekolah menengah Singapura bersedia untuk O-Level — SmartSekolah menyesuaikan dengan sistem gred, penggal dan bahasa pengantar anda.",
+lv1:"Rendah / Sekolah Rendah (T1–T6)", lv2:"Menengah / Sekolah Menengah (T1–T5)", lv3:"Sekolah Tinggi / Pra-U & O/A-Level (SG)", lv_combined:"Gabungan",
+feat_eyebrow:"Semua-Dalam-Satu", feat_h2:"Setiap modul yang diperlukan pejabat sekolah", feat_p:"Tiada lagi Excel, kumpulan WhatsApp dan borang kertas.",
+price_eyebrow:"Harga Mudah", price_h2:"Harga untuk sekolah, bukan syarikat besar", price_p:"Langganan bulanan setiap sekolah. Boleh batal bila-bila masa.",
+cta_h2:"Bersedia untuk memodenkan pejabat sekolah anda?",
+foot_desc:"SaaS pengurusan sekolah semua-dalam-satu untuk sekolah rendah, menengah dan tinggi di seluruh Malaysia & Singapura.",
+foot_product:"Produk", foot_levels:"Peringkat Sekolah", foot_company:"Web3StudioTech", foot_tag:"Dibuat untuk Malaysia 🇲🇾 & Singapura 🇸🇬",
+back_home:"Kembali ke laman utama", login:"Log Masuk", signup:"Daftar Sekolah", email:"E-mel", password:"Kata Laluan", login_btn:"Log Masuk",
+demo_title:"Akaun demo (tekan untuk isi automatik):", school_name:"Nama Sekolah", school_level:"Peringkat", country:"Negara",
+your_name:"Nama Anda (Admin)", signup_btn:"Cipta Akaun Sekolah",
+nav_dashboard:"Papan Pemuka", nav_students:"Pelajar", nav_teachers:"Guru & Kelas", nav_attendance:"Kehadiran",
+nav_grades:"Gred & Peperiksaan", nav_timetable:"Jadual Waktu", nav_fees:"Yuran & Bil", nav_announce:"Pengumuman",
+nav_settings:"Tetapan", nav_myclasses:"Kelas Saya", nav_homework:"Kerja Rumah", nav_profile:"Profil Saya", nav_reportcard:"Kad Laporan"
+},
+zh:{
+brand:"SmartSekolah", nav_features:"功能", nav_levels:"学校级别", nav_pricing:"价格", nav_login:"登录", nav_trial:"开始免费试用",
+hero_eyebrow:"专为马来西亚与新加坡学校打造",
+hero_h1:'一个平台管理您的<em>整所学校</em> — 从小学一年级到中学考试及以上。',
+hero_lead:"考勤、成绩单、课程表、学费与全校公告 — 供管理员、教师与学生使用的一站式简单应用。无需培训。",
+hero_cta1:"开始免费试用", hero_cta2:"查看演示登录",
+stat1:"三大门户 — 管理员、教师、学生", stat2:"完整三语支持", stat3:"支持本地学费与账单",
+rc_title:"第二学期成绩单", rc_overall:"总评", rc_attendance:"出席率",
+levels_eyebrow:"一个应用，涵盖所有级别", levels_h2:"专为马新学校的实际运作而设计",
+levels_p:"无论您管理的是国民小学、准备参加SPM考试的中学，还是准备参加O水准考试的新加坡中学 — SmartSekolah都能适应您的评分制度、学期与教学语言。",
+lv1:"小学 (一年级–六年级)", lv2:"中学 (中一–中五)", lv3:"高中 / 大学先修班 & O/A水准 (新加坡)", lv_combined:"综合",
+feat_eyebrow:"一体化平台", feat_h2:"学校办公室所需的每一个模块", feat_p:"告别 Excel 表格、WhatsApp 群组与纸本表格。",
+price_eyebrow:"简单定价", price_h2:"为学校量身定价，而非企业", price_p:"按校订阅，随时取消。",
+cta_h2:"准备好让您的学校办公室现代化了吗？",
+foot_desc:"面向马来西亚与新加坡各级学校的一体化学校管理SaaS平台。",
+foot_product:"产品", foot_levels:"学校级别", foot_company:"Web3StudioTech", foot_tag:"为马来西亚 🇲🇾 与新加坡 🇸🇬 而制作",
+back_home:"返回主页", login:"登录", signup:"注册学校", email:"电子邮件", password:"密码", login_btn:"登录",
+demo_title:"演示账号（点击自动填写）：", school_name:"学校名称", school_level:"级别", country:"国家",
+your_name:"您的姓名（管理员）", signup_btn:"创建学校账号",
+nav_dashboard:"仪表板", nav_students:"学生", nav_teachers:"教师与班级", nav_attendance:"考勤",
+nav_grades:"成绩与考试", nav_timetable:"课程表", nav_fees:"学费与账单", nav_announce:"公告",
+nav_settings:"设置", nav_myclasses:"我的班级", nav_homework:"作业", nav_profile:"我的资料", nav_reportcard:"成绩单"
+}
+};
+let currentLang = localStorage.getItem('ss_lang') || 'en';
+function t(key){ return (LANG_STRINGS[currentLang] && LANG_STRINGS[currentLang][key]) || (LANG_STRINGS.en[key]) || key; }
+function setLang(l){
+  currentLang = l; localStorage.setItem('ss_lang', l);
+  document.querySelectorAll('[data-lang-btn]').forEach(b=>b.classList.toggle('active', b.dataset.langBtn===l));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
+  renderMarketingContent();
+  if(document.getElementById('view-app').classList.contains('active')){ renderSidebar(); router(); }
+}
+</script>
+<script>
+/* ============================================================
+   DATA MODEL + SEED  (localStorage — Supabase swap-ready)
+   ============================================================ */
+const DB_KEY = 'smartsekolah_db_v1';
+const GRADE_SCALE = [
+  {min:90,grade:'A+'},{min:80,grade:'A'},{min:70,grade:'A-'},{min:65,grade:'B+'},
+  {min:60,grade:'B'},{min:55,grade:'C+'},{min:50,grade:'C'},{min:45,grade:'D'},{min:40,grade:'E'},{min:0,grade:'F'}
+];
+function scoreToGrade(score){ for(const g of GRADE_SCALE){ if(score>=g.min) return g.grade; } return 'F'; }
+function gradeTier(g){ if(['A+','A','A-'].includes(g)) return 'a'; if(['B+','B'].includes(g)) return 'b'; return 'c'; }
+function uid(prefix){ return prefix+'_'+Math.random().toString(36).slice(2,9); }
+function todayKey(offsetDays){ const d=new Date(); d.setDate(d.getDate()+(offsetDays||0)); return d.toISOString().slice(0,10); }
+function fmtDate(k){ const d=new Date(k+'T00:00:00'); return d.toLocaleDateString(currentLang==='zh'?'zh-CN':currentLang==='bm'?'ms-MY':'en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+
+function seedDB(){
+  const schoolId = 'sch1';
+  const students = [
+    {id:'stu1', name:'Nur Aisyah binti Rahman', gender:'F', studentNo:'SKTH-0501', classId:'c3', parentName:'En. Rahman Yusof', parentPhone:'012-345 6781', parentEmail:'rahman.parent@gmail.com'},
+    {id:'stu2', name:'Muhammad Danish bin Azman', gender:'M', studentNo:'SKTH-0502', classId:'c3', parentName:'Pn. Azman Ismail', parentPhone:'012-345 6782', parentEmail:'azman.parent@gmail.com'},
+    {id:'stu3', name:'Tan Wei Jie', gender:'M', studentNo:'SKTH-0503', classId:'c3', parentName:'Mr. Tan Boon Huat', parentPhone:'012-345 6783', parentEmail:'tan.parent@gmail.com'},
+    {id:'stu4', name:'Nurul Iman binti Hakim', gender:'F', studentNo:'SKTH-0504', classId:'c3', parentName:'En. Hakim Salleh', parentPhone:'012-345 6784', parentEmail:'hakim.parent@gmail.com'},
+    {id:'stu5', name:'Lee Xin Yi', gender:'F', studentNo:'SKTH-0505', classId:'c3', parentName:'Mr. Lee Chong Wei', parentPhone:'012-345 6785', parentEmail:'lee.parent@gmail.com'},
+    {id:'stu6', name:'Ahmad Haziq bin Zulkifli', gender:'M', studentNo:'SKTH-0506', classId:'c3', parentName:'En. Zulkifli Omar', parentPhone:'012-345 6786', parentEmail:'zulkifli.parent@gmail.com'},
+    {id:'stu7', name:'Siti Nur Balqis', gender:'F', studentNo:'SKTH-0507', classId:'c3', parentName:'Pn. Balqis Ahmad', parentPhone:'012-345 6787', parentEmail:'balqis.parent@gmail.com'},
+    {id:'stu8', name:'Kavitha Sharma', gender:'F', studentNo:'SKTH-0508', classId:'c3', parentName:'Mr. Sharma Raj', parentPhone:'012-345 6788', parentEmail:'sharma.parent@gmail.com'},
+    {id:'stu9', name:'Amirul Hakimi bin Rosli', gender:'M', studentNo:'SKTH-0509', classId:'c1', parentName:'En. Rosli Man', parentPhone:'012-345 6789', parentEmail:'rosli.parent@gmail.com'},
+    {id:'stu10', name:'Chong Mei Yee', gender:'F', studentNo:'SKTH-0510', classId:'c1', parentName:'Mr. Chong Wei Ming', parentPhone:'012-345 6790', parentEmail:'chong.parent@gmail.com'},
+    {id:'stu11', name:'Faris Danial bin Aznan', gender:'M', studentNo:'SKTH-0511', classId:'c2', parentName:'En. Aznan Latif', parentPhone:'012-345 6791', parentEmail:'aznan.parent@gmail.com'},
+    {id:'stu12', name:'Priya Devi Kumaran', gender:'F', studentNo:'SKTH-0512', classId:'c2', parentName:'Mr. Kumaran Selvam', parentPhone:'012-345 6792', parentEmail:'kumaran.parent@gmail.com'}
+  ];
+  const subjects = ['Bahasa Melayu','English','Mathematics','Science','Pendidikan Moral','Physical Education'];
+  const c3Students = students.filter(s=>s.classId==='c3').map(s=>s.id);
+
+  // attendance: last 12 weekdays for class c3
+  const attendance = {};
+  let placed=0, offset=1;
+  while(placed<12){
+    offset++; const d=new Date(); d.setDate(d.getDate()-offset);
+    if(d.getDay()===0||d.getDay()===6) continue;
+    const key=d.toISOString().slice(0,10); placed++;
+    attendance[key]={ c3:{} };
+    c3Students.forEach(sid=>{
+      const r=Math.random();
+      attendance[key].c3[sid] = sid==='stu1' ? 'present' : (r<0.08?'absent':r<0.15?'late':'present');
+    });
+  }
+
+  // grades: one exam
+  const examId='ex1';
+  const results={};
+  c3Students.forEach(sid=>{
+    results[sid]={};
+    subjects.forEach(sub=>{
+      let base = 55+Math.floor(Math.random()*40);
+      if(sid==='stu1') base = 78+Math.floor(Math.random()*18);
+      results[sid][sub]=base;
+    });
+  });
+
+  // fees
+  const fees={};
+  students.forEach(s=>{
+    fees[uid('fee')]={studentId:s.id, item:'School Fee - Term 2', amount:120, currency:'MYR', status: Math.random()>0.3?'paid':'pending', dueDate: todayKey(10)};
+    fees[uid('fee')]={studentId:s.id, item:'Textbook & Workbook Fee', amount:45, currency:'MYR', status: Math.random()>0.4?'paid':'pending', dueDate: todayKey(10)};
+  });
+
+  const homework={};
+  homework[uid('hw')]={classId:'c3', subject:'Mathematics', title:'Fractions Worksheet Ch.4', desc:'Complete exercises 1-15 on page 42. Show your working.', dueDate: todayKey(3), postedBy:'t3'};
+  homework[uid('hw')]={classId:'c3', subject:'Science', title:'Plant Life Cycle Diagram', desc:'Draw and label the life cycle of a flowering plant.', dueDate: todayKey(5), postedBy:'t3'};
+  homework[uid('hw')]={classId:'c3', subject:'Bahasa Melayu', title:'Karangan: Cara Menjaga Alam Sekitar', desc:'Tulis karangan sepanjang 200 patah perkataan.', dueDate: todayKey(2), postedBy:'t1'};
+
+  const announcements={};
+  announcements[uid('ann')]={title:'Sports Day 2026 — Save the Date', body:'Annual Sports Day will be held on 15 August 2026 at the school field. All students are required to wear house colours.', audience:'all', date:todayKey(-2), author:'Admin Office'};
+  announcements[uid('ann')]={title:'Term 2 Fee Payment Reminder', body:'Kindly settle Term 2 school fees by the due date via the Fees module or at the school office.', audience:'all', date:todayKey(-1), author:'Admin Office'};
+  announcements[uid('ann')]={title:'Year 5 Cempaka: Field Trip Consent Form', body:'Please submit signed consent forms for the Science Centre field trip by Friday.', audience:'class:c3', date:todayKey(0), author:'Cikgu Mei Ling'};
+
+  const timetable = {
+    c3:[
+      {day:'Mon',periods:[{time:'8:00',subject:'Bahasa Melayu'},{time:'9:00',subject:'Mathematics'},{time:'10:00',subject:'Science'},{time:'11:30',subject:'English'},{time:'12:30',subject:'Physical Education'}]},
+      {day:'Tue',periods:[{time:'8:00',subject:'Mathematics'},{time:'9:00',subject:'English'},{time:'10:00',subject:'Pendidikan Moral'},{time:'11:30',subject:'Bahasa Melayu'},{time:'12:30',subject:'Science'}]},
+      {day:'Wed',periods:[{time:'8:00',subject:'Science'},{time:'9:00',subject:'Bahasa Melayu'},{time:'10:00',subject:'Mathematics'},{time:'11:30',subject:'Physical Education'},{time:'12:30',subject:'English'}]},
+      {day:'Thu',periods:[{time:'8:00',subject:'English'},{time:'9:00',subject:'Science'},{time:'10:00',subject:'Bahasa Melayu'},{time:'11:30',subject:'Mathematics'},{time:'12:30',subject:'Pendidikan Moral'}]},
+      {day:'Fri',periods:[{time:'8:00',subject:'Pendidikan Moral'},{time:'9:00',subject:'Mathematics'},{time:'10:00',subject:'English'},{time:'11:30',subject:'Science'},{time:'12:30',subject:'Bahasa Melayu'}]}
+    ]
+  };
+
+  const school = {
+    id: schoolId, name:'SK Taman Harmoni', level:'primary', country:'MY', currency:'MYR',
+    address:'Jalan Harmoni 3, Taman Harmoni, 48000 Rawang, Selangor',
+    plan:'Growth', subscriptionStatus:'active',
+    classes:{
+      c1:{id:'c1', name:'Year 1 Jujur', teacherId:'t1'},
+      c2:{id:'c2', name:'Year 3 Amanah', teacherId:'t2'},
+      c3:{id:'c3', name:'Year 5 Cempaka', teacherId:'t3'}
+    },
+    subjects, students:{}, teachers:{}, attendance, exams:{ [examId]:{name:'Peperiksaan Pertengahan Tahun', term:'Term 2', classId:'c3', results} },
+    fees, homework, announcements, timetable
+  };
+  students.forEach(s=> school.students[s.id]=s);
+  school.teachers = {
+    t1:{id:'t1', name:'Cikgu Farah Adilah', email:'farah@sktamanharmoni.edu.my', subjects:['Bahasa Melayu','Pendidikan Moral'], classId:'c1'},
+    t2:{id:'t2', name:'Cikgu Hafiz Rosdi', email:'hafiz@sktamanharmoni.edu.my', subjects:['Science','Physical Education'], classId:'c2'},
+    t3:{id:'t3', name:'Cikgu Mei Ling', email:'teacher@sktamanharmoni.edu.my', subjects:['Mathematics','Science'], classId:'c3'}
+  };
+
+  const users = {
+    'admin@sktamanharmoni.edu.my':{email:'admin@sktamanharmoni.edu.my', password:'demo1234', name:'Puan Zarina Aziz', role:'admin', schoolId},
+    'teacher@sktamanharmoni.edu.my':{email:'teacher@sktamanharmoni.edu.my', password:'demo1234', name:'Cikgu Mei Ling', role:'teacher', schoolId, teacherId:'t3'},
+    'student@sktamanharmoni.edu.my':{email:'student@sktamanharmoni.edu.my', password:'demo1234', name:'Nur Aisyah binti Rahman', role:'student', schoolId, studentId:'stu1'}
+  };
+
+  const data = { schools:{ [schoolId]:school }, users };
+  localStorage.setItem(DB_KEY, JSON.stringify(data));
+  return data;
+}
+function loadDB(){ const raw = localStorage.getItem(DB_KEY); return raw? JSON.parse(raw) : seedDB(); }
+function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
+let DB = loadDB();
+function mySchool(){ return DB.schools[session.schoolId]; }
+</script>
+<script>
+/* ============================================================
+   SESSION / ROUTING / AUTH
+   ============================================================ */
+let session = JSON.parse(localStorage.getItem('ss_session') || 'null');
+let currentPage = 'dashboard';
+let sidebarOpen = false;
+
+function goLanding(){
+  document.getElementById('view-landing').classList.remove('hidden');
+  document.getElementById('view-auth').classList.add('hidden');
+  document.getElementById('view-app').classList.remove('active');
+  window.scrollTo(0,0);
+}
+function goAuth(tab){
+  document.getElementById('view-landing').classList.add('hidden');
+  document.getElementById('view-auth').classList.remove('hidden');
+  document.getElementById('view-app').classList.remove('active');
+  setAuthTab(tab||'login');
+}
+function setAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+  document.getElementById('tabSignup').classList.toggle('active', tab==='signup');
+  document.getElementById('loginForm').classList.toggle('hidden', tab!=='login');
+  document.getElementById('signupForm').classList.toggle('hidden', tab!=='signup');
+  document.getElementById('authError').classList.add('hidden');
+}
+function fillDemo(email,pw){ document.getElementById('loginEmail').value=email; document.getElementById('loginPassword').value=pw; }
+
+function showAuthError(msg){ const e=document.getElementById('authError'); e.textContent=msg; e.classList.remove('hidden'); }
+
+function doLogin(ev){
+  ev.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('loginPassword').value;
+  const user = DB.users[email];
+  if(!user || user.password!==pw){ showAuthError('Invalid email or password. Try a demo account below.'); return false; }
+  session = { email:user.email, name:user.name, role:user.role, schoolId:user.schoolId, teacherId:user.teacherId||null, studentId:user.studentId||null };
+  localStorage.setItem('ss_session', JSON.stringify(session));
+  enterApp();
+  return false;
+}
+function doSignup(ev){
+  ev.preventDefault();
+  const schoolName = document.getElementById('suSchoolName').value.trim();
+  const level = document.getElementById('suSchoolLevel').value;
+  const country = document.getElementById('suCountry').value;
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('suPassword').value;
+  if(DB.users[email]){ showAuthError('An account with this email already exists.'); return false; }
+  const schoolId = uid('sch');
+  DB.schools[schoolId] = {
+    id:schoolId, name:schoolName, level, country, currency: country==='SG'?'SGD':'MYR',
+    address:'', plan:'Starter', subscriptionStatus:'trial',
+    classes:{}, subjects:['Bahasa Melayu','English','Mathematics','Science'], students:{}, teachers:{},
+    attendance:{}, exams:{}, fees:{}, homework:{}, announcements:{}, timetable:{}
+  };
+  DB.users[email] = { email, password:pw, name, role:'admin', schoolId };
+  saveDB();
+  session = { email, name, role:'admin', schoolId, teacherId:null, studentId:null };
+  localStorage.setItem('ss_session', JSON.stringify(session));
+  enterApp();
+  return false;
+}
+function doLogout(){ session=null; localStorage.removeItem('ss_session'); document.getElementById('view-app').classList.remove('active'); goLanding(); }
+
+function toggleSidebar(){ sidebarOpen=!sidebarOpen; document.getElementById('sidebar').classList.toggle('open', sidebarOpen); }
+
+function enterApp(){
+  document.getElementById('view-landing').classList.add('hidden');
+  document.getElementById('view-auth').classList.add('hidden');
+  document.getElementById('view-app').classList.add('active');
+  const school = mySchool();
+  document.getElementById('topSchoolName').innerHTML = (school? school.name : 'Your School') + '<span>'+ (school? (levelLabel(school.level)+' · '+school.country) : '') +'</span>';
+  document.getElementById('avatarInit').textContent = (session.name||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  document.getElementById('whoName').textContent = session.name;
+  document.getElementById('whoRole').textContent = roleLabel(session.role);
+  currentPage = session.role==='student' ? 'profile' : 'dashboard';
+  renderSidebar();
+  router();
+}
+function levelLabel(l){ return {primary:t('lv1'),secondary:t('lv2'),high:t('lv3'),combined:t('lv_combined')}[l] || l; }
+function roleLabel(r){ return {admin:'School Admin',teacher:'Teacher',student:'Student'}[r] || r; }
+
+/* ---------- toast ---------- */
+function toast(msg, type){
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast'+(type?' '+type:'');
+  el.innerHTML = (type==='ok'?'✓ ':type==='err'?'✕ ':'ℹ ') + msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); }, 3000);
+}
+/* ---------- modal ---------- */
+function openModal(html, wide){
+  document.getElementById('modalBox').className = 'modal'+(wide?' wide':'');
+  document.getElementById('modalBox').innerHTML = html;
+  document.getElementById('modalBg').classList.add('active');
+}
+function closeModal(){ document.getElementById('modalBg').classList.remove('active'); }
+document.addEventListener('click', e=>{ if(e.target.id==='modalBg') closeModal(); });
+
+/* ---------- router ---------- */
+function navTo(page){ currentPage = page; sidebarOpen=false; document.getElementById('sidebar').classList.remove('open'); renderSidebar(); router(); window.scrollTo(0,0); }
+function router(){
+  const el = document.getElementById('pageContent');
+  const role = session.role;
+  const map = {
+    admin:{ dashboard:renderAdminDashboard, students:renderAdminStudents, teachers:renderAdminTeachers, attendance:renderAdminAttendance, grades:renderAdminGrades, timetable:renderAdminTimetable, fees:renderAdminFees, announcements:renderAdminAnnouncements, settings:renderAdminSettings },
+    teacher:{ myclasses:renderTeacherClasses, attendance:renderTeacherAttendance, grades:renderTeacherGrades, homework:renderTeacherHomework, announcements:renderTeacherAnnouncements, timetable:renderTeacherTimetable },
+    student:{ profile:renderStudentProfile, reportcard:renderStudentReportCard, attendance:renderStudentAttendance, timetable:renderStudentTimetable, homework:renderStudentHomework, announcements:renderStudentAnnouncements }
+  };
+  const fn = (map[role] && map[role][currentPage]) || (map[role] && Object.values(map[role])[0]);
+  if(fn) fn(el); else el.innerHTML = '<div class="empty-state"><div class="ico">🚧</div><h4>Page not found</h4></div>';
+}
+</script>
+<script>
+/* ============================================================
+   SIDEBAR NAV
+   ============================================================ */
+const NAV_ICONS = { dashboard:'📊', students:'🎓', teachers:'🧑‍🏫', attendance:'🗓️', grades:'📝', timetable:'🕐', fees:'💳', announcements:'📣', settings:'⚙️', myclasses:'📚', homework:'📔', profile:'🪪', reportcard:'📄' };
+function renderSidebar(){
+  const role = session.role;
+  document.getElementById('sideRole').textContent = roleLabel(role) + ' Portal';
+  let items = [];
+  if(role==='admin') items = ['dashboard','students','teachers','attendance','grades','timetable','fees','announcements','settings'];
+  if(role==='teacher') items = ['myclasses','attendance','grades','homework','announcements','timetable'];
+  if(role==='student') items = ['profile','reportcard','attendance','timetable','homework','announcements'];
+  const labelKey = { dashboard:'nav_dashboard', students:'nav_students', teachers:'nav_teachers', attendance:'nav_attendance', grades:'nav_grades', timetable:'nav_timetable', fees:'nav_fees', announcements:'nav_announce', settings:'nav_settings', myclasses:'nav_myclasses', homework:'nav_homework', profile:'nav_profile', reportcard:'nav_reportcard' };
+  document.getElementById('sideNav').innerHTML = items.map(p=>
+    `<a href="#" class="side-link ${currentPage===p?'active':''}" onclick="navTo('${p}');return false;"><span class="ic">${NAV_ICONS[p]}</span>${t(labelKey[p])}</a>`
+  ).join('');
+}
+</script>
+<script>
+/* ============================================================
+   ADMIN — DASHBOARD
+   ============================================================ */
+function attendanceRateForClass(school, classId, days){
+  const keys = Object.keys(school.attendance).sort().slice(-(days||30));
+  let total=0, present=0;
+  keys.forEach(k=>{
+    const rec = school.attendance[k][classId]; if(!rec) return;
+    Object.values(rec).forEach(v=>{ total++; if(v==='present'||v==='late') present++; });
+  });
+  return total? Math.round(present/total*100) : 0;
+}
+function renderAdminDashboard(el){
+  const school = mySchool();
+  const studentCount = Object.keys(school.students).length;
+  const teacherCount = Object.keys(school.teachers).length;
+  const classCount = Object.keys(school.classes).length;
+  const feesArr = Object.values(school.fees);
+  const collected = feesArr.filter(f=>f.status==='paid').reduce((a,f)=>a+f.amount,0);
+  const outstanding = feesArr.filter(f=>f.status!=='paid').reduce((a,f)=>a+f.amount,0);
+  const attRate = attendanceRateForClass(school,'c3',10);
+  const cur = school.currency==='SGD'?'S$':'RM';
+
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_dashboard')}</h1><div class="sub">${school.name} · ${levelLabel(school.level)} · ${school.country}</div></div></div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kicon" style="background:var(--sky-bg);color:var(--sky)">🎓</div><div><div class="kval">${studentCount}</div><div class="klabel">Total Students</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--green-bg);color:var(--green)">🧑‍🏫</div><div><div class="kval">${teacherCount}</div><div class="klabel">Teachers</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--amber-bg);color:var(--amber)">🏫</div><div><div class="kval">${classCount}</div><div class="klabel">Active Classes</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--gold-2);color:var(--navy-3)">📅</div><div><div class="kval">${attRate}%</div><div class="klabel">Attendance (10d avg)</div></div></div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Attendance — Last 10 School Days (Year 5 Cempaka)</h3>
+      ${attendanceBarChart(school,'c3')}
+    </div>
+    <div class="panel">
+      <h3>Fee Collection — Term 2</h3>
+      <div style="display:flex; align-items:center; gap:18px; margin-bottom:16px;">
+        <div class="stamp green md"><b>${Math.round(collected/(collected+outstanding||1)*100)}%</b><span>Collected</span></div>
+        <div style="flex:1;">
+          <div style="font-size:13px; color:var(--muted); margin-bottom:6px;">Collected: <b style="color:var(--navy)">${cur} ${collected.toLocaleString()}</b></div>
+          <div style="font-size:13px; color:var(--muted);">Outstanding: <b style="color:var(--red)">${cur} ${outstanding.toLocaleString()}</b></div>
+        </div>
+      </div>
+      <div class="progress-bar"><div style="width:${Math.round(collected/(collected+outstanding||1)*100)}%; background:var(--green);"></div></div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Recent Announcements</h3>
+      ${Object.values(school.announcements).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(a=>`
+        <div style="padding:10px 0; border-bottom:1px solid var(--border-2);">
+          <div style="font-weight:700; font-size:13.5px; color:var(--navy-3);">${a.title}</div>
+          <div style="font-size:12px; color:var(--muted-2); margin-top:2px;">${fmtDate(a.date)} · ${a.author}</div>
+        </div>`).join('') || emptyRow('No announcements yet.')}
+    </div>
+    <div class="panel">
+      <h3>Classes Overview</h3>
+      <table class="data-table"><thead><tr><th>Class</th><th>Teacher</th><th>Students</th></tr></thead><tbody>
+      ${Object.values(school.classes).map(c=>{
+        const teacher = school.teachers[c.teacherId];
+        const n = Object.values(school.students).filter(s=>s.classId===c.id).length;
+        return `<tr><td><b>${c.name}</b></td><td>${teacher?teacher.name:'—'}</td><td>${n}</td></tr>`;
+      }).join('')}
+      </tbody></table>
+    </div>
+  </div>`;
+}
+function attendanceBarChart(school, classId){
+  const keys = Object.keys(school.attendance).sort().slice(-10);
+  const bars = keys.map(k=>{
+    const rec = school.attendance[k][classId]||{};
+    const vals = Object.values(rec);
+    const rate = vals.length? Math.round(vals.filter(v=>v==='present'||v==='late').length/vals.length*100) : 0;
+    return {k,rate};
+  });
+  return `<div style="display:flex; align-items:flex-end; gap:8px; height:140px; padding-top:10px;">
+    ${bars.map(b=>`<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+      <div style="font-size:10px; color:var(--muted-2);">${b.rate}%</div>
+      <div style="width:100%; height:${Math.max(b.rate,4)}px; background:${b.rate>=90?'var(--green)':b.rate>=75?'var(--amber)':'var(--red)'}; border-radius:5px 5px 2px 2px;"></div>
+      <div style="font-size:9.5px; color:var(--muted-2);">${new Date(b.k+'T00:00:00').getDate()}</div>
+    </div>`).join('')}
+  </div>`;
+}
+function emptyRow(msg){ return `<div style="padding:20px 0; text-align:center; color:var(--muted-2); font-size:13px;">${msg}</div>`; }
+</script>
+<script>
+/* ============================================================
+   ADMIN — STUDENTS
+   ============================================================ */
+let studentFilterClass = 'all', studentSearch = '';
+function renderAdminStudents(el){
+  const school = mySchool();
+  const classes = Object.values(school.classes);
+  let students = Object.values(school.students);
+  if(studentFilterClass!=='all') students = students.filter(s=>s.classId===studentFilterClass);
+  if(studentSearch) students = students.filter(s=> s.name.toLowerCase().includes(studentSearch.toLowerCase()) || s.studentNo.toLowerCase().includes(studentSearch.toLowerCase()));
+
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_students')}</h1><div class="sub">${Object.keys(school.students).length} students across ${classes.length} classes</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openStudentModal()">+ Add Student</button></div></div>
+  <div class="panel">
+    <div class="search-bar">
+      <input type="text" placeholder="Search by name or student no..." value="${studentSearch}" oninput="studentSearch=this.value; renderAdminStudents(document.getElementById('pageContent'))">
+      <select onchange="studentFilterClass=this.value; renderAdminStudents(document.getElementById('pageContent'))">
+        <option value="all">All Classes</option>
+        ${classes.map(c=>`<option value="${c.id}" ${studentFilterClass===c.id?'selected':''}>${c.name}</option>`).join('')}
+      </select>
+    </div>
+    <table class="data-table"><thead><tr><th>Student No.</th><th>Name</th><th>Class</th><th>Parent / Guardian</th><th>Contact</th><th></th></tr></thead><tbody>
+    ${students.length? students.map(s=>{
+      const c = school.classes[s.classId];
+      return `<tr><td class="mono">${s.studentNo}</td><td><b>${s.name}</b></td><td><span class="chip sky">${c?c.name:'—'}</span></td><td>${s.parentName}</td><td>${s.parentPhone}</td>
+      <td style="text-align:right;"><button class="btn btn-ghost btn-sm" onclick='openStudentModal(${JSON.stringify(s.id)})'>Edit</button></td></tr>`;
+    }).join('') : `<tr><td colspan="6">${emptyRow('No students found.')}</td></tr>`}
+    </tbody></table>
+  </div>`;
+}
+function openStudentModal(id){
+  const school = mySchool();
+  const s = id? school.students[id] : null;
+  const classes = Object.values(school.classes);
+  openModal(`
+    <div class="modal-head"><h3>${s?'Edit Student':'Add Student'}</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Full Name</label><input id="mStuName" value="${s?s.name:''}" placeholder="Full name as per IC/Birth Cert"></div>
+      <div class="field-row">
+        <div class="field"><label>Student No.</label><input id="mStuNo" value="${s?s.studentNo:''}" placeholder="e.g. SKTH-0513"></div>
+        <div class="field"><label>Class</label><select id="mStuClass">${classes.map(c=>`<option value="${c.id}" ${s&&s.classId===c.id?'selected':''}>${c.name}</option>`).join('')}</select></div>
+      </div>
+      <div class="field"><label>Gender</label><select id="mStuGender"><option value="M" ${s&&s.gender==='M'?'selected':''}>Male</option><option value="F" ${s&&s.gender==='F'?'selected':''}>Female</option></select></div>
+      <div class="field"><label>Parent / Guardian Name</label><input id="mStuParent" value="${s?s.parentName:''}"></div>
+      <div class="field-row">
+        <div class="field"><label>Parent Phone</label><input id="mStuPhone" value="${s?s.parentPhone:''}" placeholder="012-345 6789"></div>
+        <div class="field"><label>Parent Email</label><input id="mStuEmail" value="${s?s.parentEmail:''}"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      ${s?`<button class="btn btn-danger" onclick="deleteStudent('${s.id}')">Remove</button>`:''}
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStudent(${s?`'${s.id}'`:'null'})">Save Student</button>
+    </div>
+  `);
+}
+function saveStudent(id){
+  const school = mySchool();
+  const name = document.getElementById('mStuName').value.trim();
+  if(!name){ toast('Name is required','err'); return; }
+  const data = {
+    name, studentNo: document.getElementById('mStuNo').value.trim() || uid('STU').toUpperCase(),
+    classId: document.getElementById('mStuClass').value, gender: document.getElementById('mStuGender').value,
+    parentName: document.getElementById('mStuParent').value.trim(), parentPhone: document.getElementById('mStuPhone').value.trim(),
+    parentEmail: document.getElementById('mStuEmail').value.trim()
+  };
+  if(id){ Object.assign(school.students[id], data); toast('Student updated','ok'); }
+  else{ const nid = uid('stu'); school.students[nid] = {id:nid, ...data}; toast('Student added','ok'); }
+  saveDB(); closeModal(); renderAdminStudents(document.getElementById('pageContent'));
+}
+function deleteStudent(id){
+  const school = mySchool(); delete school.students[id]; saveDB(); closeModal();
+  toast('Student removed','ok'); renderAdminStudents(document.getElementById('pageContent'));
+}
+</script>
+<script>
+/* ============================================================
+   ADMIN — TEACHERS & CLASSES
+   ============================================================ */
+let teacherTab = 'teachers';
+function renderAdminTeachers(el){
+  const school = mySchool();
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_teachers')}</h1><div class="sub">Manage staff and class assignments</div></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="${teacherTab==='teachers'?'openTeacherModal()':'openClassModal()'}">+ Add ${teacherTab==='teachers'?'Teacher':'Class'}</button>
+    </div></div>
+  <div class="tabs">
+    <div class="tab ${teacherTab==='teachers'?'active':''}" onclick="teacherTab='teachers'; renderAdminTeachers(document.getElementById('pageContent'))">Teachers</div>
+    <div class="tab ${teacherTab==='classes'?'active':''}" onclick="teacherTab='classes'; renderAdminTeachers(document.getElementById('pageContent'))">Classes</div>
+  </div>
+  <div class="panel">
+  ${teacherTab==='teachers' ? `
+    <table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Subjects</th><th>Class</th><th></th></tr></thead><tbody>
+    ${Object.values(school.teachers).map(tc=>`
+      <tr><td><b>${tc.name}</b></td><td>${tc.email}</td><td>${(tc.subjects||[]).map(s=>`<span class="chip sky" style="margin-right:4px;">${s}</span>`).join('')}</td>
+      <td>${school.classes[tc.classId]?school.classes[tc.classId].name:'—'}</td>
+      <td style="text-align:right;"><button class="btn btn-ghost btn-sm" onclick="openTeacherModal('${tc.id}')">Edit</button></td></tr>`).join('')}
+    </tbody></table>
+  ` : `
+    <table class="data-table"><thead><tr><th>Class</th><th>Class Teacher</th><th>Students</th><th></th></tr></thead><tbody>
+    ${Object.values(school.classes).map(c=>{
+      const n = Object.values(school.students).filter(s=>s.classId===c.id).length;
+      const tc = school.teachers[c.teacherId];
+      return `<tr><td><b>${c.name}</b></td><td>${tc?tc.name:'—'}</td><td>${n}</td>
+      <td style="text-align:right;"><button class="btn btn-ghost btn-sm" onclick="openClassModal('${c.id}')">Edit</button></td></tr>`;
+    }).join('')}
+    </tbody></table>
+  `}
+  </div>`;
+}
+function openTeacherModal(id){
+  const school = mySchool();
+  const tc = id? school.teachers[id] : null;
+  openModal(`
+    <div class="modal-head"><h3>${tc?'Edit Teacher':'Add Teacher'}</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Full Name</label><input id="mTcName" value="${tc?tc.name:''}" placeholder="Cikgu ..."></div>
+      <div class="field"><label>Email (used for login)</label><input id="mTcEmail" value="${tc?tc.email:''}" placeholder="name@yourschool.edu.my"></div>
+      <div class="field"><label>Subjects Taught (comma separated)</label><input id="mTcSubjects" value="${tc?(tc.subjects||[]).join(', '):''}" placeholder="Mathematics, Science"></div>
+      <div class="field"><label>Class Assigned</label><select id="mTcClass"><option value="">— None —</option>${Object.values(school.classes).map(c=>`<option value="${c.id}" ${tc&&tc.classId===c.id?'selected':''}>${c.name}</option>`).join('')}</select></div>
+    </div>
+    <div class="modal-foot">
+      ${tc?`<button class="btn btn-danger" onclick="deleteTeacher('${tc.id}')">Remove</button>`:''}
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTeacher(${tc?`'${tc.id}'`:'null'})">Save</button>
+    </div>`);
+}
+function saveTeacher(id){
+  const school = mySchool();
+  const name = document.getElementById('mTcName').value.trim();
+  const email = document.getElementById('mTcEmail').value.trim().toLowerCase();
+  if(!name||!email){ toast('Name and email required','err'); return; }
+  const subjects = document.getElementById('mTcSubjects').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const classId = document.getElementById('mTcClass').value;
+  if(id){ Object.assign(school.teachers[id], {name,email,subjects,classId}); toast('Teacher updated','ok'); }
+  else{
+    const nid = uid('t'); school.teachers[nid] = {id:nid,name,email,subjects,classId};
+    if(!DB.users[email]) DB.users[email] = {email, password:'demo1234', name, role:'teacher', schoolId:school.id, teacherId:nid};
+    toast('Teacher added — login: '+email+' / demo1234','ok');
+  }
+  if(classId) school.classes[classId].teacherId = id||Object.keys(school.teachers).pop();
+  saveDB(); closeModal(); renderAdminTeachers(document.getElementById('pageContent'));
+}
+function deleteTeacher(id){ const school=mySchool(); delete school.teachers[id]; saveDB(); closeModal(); toast('Teacher removed','ok'); renderAdminTeachers(document.getElementById('pageContent')); }
+
+function openClassModal(id){
+  const school = mySchool();
+  const c = id? school.classes[id] : null;
+  openModal(`
+    <div class="modal-head"><h3>${c?'Edit Class':'Add Class'}</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Class Name</label><input id="mClName" value="${c?c.name:''}" placeholder="e.g. Year 4 Bestari / Form 2 Cekal"></div>
+      <div class="field"><label>Class Teacher</label><select id="mClTeacher"><option value="">— None —</option>${Object.values(school.teachers).map(tc=>`<option value="${tc.id}" ${c&&c.teacherId===tc.id?'selected':''}>${tc.name}</option>`).join('')}</select></div>
+    </div>
+    <div class="modal-foot">
+      ${c?`<button class="btn btn-danger" onclick="deleteClass('${c.id}')">Remove</button>`:''}
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveClass(${c?`'${c.id}'`:'null'})">Save</button>
+    </div>`);
+}
+function saveClass(id){
+  const school = mySchool();
+  const name = document.getElementById('mClName').value.trim();
+  if(!name){ toast('Class name required','err'); return; }
+  const teacherId = document.getElementById('mClTeacher').value;
+  if(id){ Object.assign(school.classes[id], {name,teacherId}); toast('Class updated','ok'); }
+  else{ const nid = uid('c'); school.classes[nid] = {id:nid,name,teacherId}; toast('Class added','ok'); }
+  saveDB(); closeModal(); renderAdminTeachers(document.getElementById('pageContent'));
+}
+function deleteClass(id){ const school=mySchool(); delete school.classes[id]; saveDB(); closeModal(); toast('Class removed','ok'); renderAdminTeachers(document.getElementById('pageContent')); }
+</script>
+<script>
+/* ============================================================
+   ADMIN — ATTENDANCE OVERVIEW
+   ============================================================ */
+let attClassSel = null;
+function renderAdminAttendance(el){
+  const school = mySchool();
+  const classes = Object.values(school.classes);
+  if(!attClassSel) attClassSel = classes[0] && classes[0].id;
+  const days = Object.keys(school.attendance).sort().slice(-14).reverse();
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_attendance')}</h1><div class="sub">School-wide attendance overview</div></div></div>
+  <div class="tabs">${classes.map(c=>`<div class="tab ${attClassSel===c.id?'active':''}" onclick="attClassSel='${c.id}'; renderAdminAttendance(document.getElementById('pageContent'))">${c.name}</div>`).join('')}</div>
+  <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+    <div class="kpi"><div class="kicon" style="background:var(--green-bg);color:var(--green)">✓</div><div><div class="kval">${attendanceRateForClass(school,attClassSel,10)}%</div><div class="klabel">10-day average</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--sky-bg);color:var(--sky)">🎓</div><div><div class="kval">${Object.values(school.students).filter(s=>s.classId===attClassSel).length}</div><div class="klabel">Students in class</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--amber-bg);color:var(--amber)">📆</div><div><div class="kval">${days.length}</div><div class="klabel">Days recorded</div></div></div>
+  </div>
+  <div class="panel">
+    <h3>Daily Records</h3>
+    <table class="data-table"><thead><tr><th>Date</th><th>Present</th><th>Late</th><th>Absent</th><th>Rate</th></tr></thead><tbody>
+    ${days.map(d=>{
+      const rec = school.attendance[d][attClassSel]||{}; const vals = Object.values(rec);
+      const p=vals.filter(v=>v==='present').length, l=vals.filter(v=>v==='late').length, a=vals.filter(v=>v==='absent').length;
+      const rate = vals.length?Math.round((p+l)/vals.length*100):0;
+      return `<tr><td>${fmtDate(d)}</td><td><span class="chip green">${p}</span></td><td><span class="chip amber">${l}</span></td><td><span class="chip red">${a}</span></td><td><b>${rate}%</b></td></tr>`;
+    }).join('') || `<tr><td colspan="5">${emptyRow('No attendance recorded yet.')}</td></tr>`}
+    </tbody></table>
+  </div>`;
+}
+
+/* ============================================================
+   ADMIN — GRADES & EXAMS
+   ============================================================ */
+let examClassSel = null, examSel = null;
+function renderAdminGrades(el){
+  const school = mySchool();
+  const classes = Object.values(school.classes);
+  if(!examClassSel) examClassSel = classes[0] && classes[0].id;
+  const exams = Object.entries(school.exams).filter(([id,e])=>e.classId===examClassSel);
+  if(!examSel && exams.length) examSel = exams[0][0];
+  const exam = examSel ? school.exams[examSel] : null;
+  const classStudents = Object.values(school.students).filter(s=>s.classId===examClassSel);
+
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_grades')}</h1><div class="sub">Enter results and generate report cards</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openExamModal()">+ New Exam</button></div></div>
+  <div class="tabs">${classes.map(c=>`<div class="tab ${examClassSel===c.id?'active':''}" onclick="examClassSel='${c.id}'; examSel=null; renderAdminGrades(document.getElementById('pageContent'))">${c.name}</div>`).join('')}</div>
+  ${exams.length? `
+  <div class="search-bar"><select onchange="examSel=this.value; renderAdminGrades(document.getElementById('pageContent'))">
+    ${exams.map(([id,e])=>`<option value="${id}" ${examSel===id?'selected':''}>${e.name} (${e.term})</option>`).join('')}
+  </select></div>
+  <div class="panel">
+    <table class="data-table"><thead><tr><th>Student</th>${school.subjects.map(s=>`<th>${s}</th>`).join('')}<th>Average</th></tr></thead><tbody>
+    ${classStudents.map(s=>{
+      const res = exam.results[s.id] || {};
+      const scores = school.subjects.map(sub=>res[sub]).filter(v=>v!==undefined);
+      const avg = scores.length? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+      return `<tr><td><b>${s.name}</b></td>${school.subjects.map(sub=>{
+        const sc = res[sub];
+        return `<td>${sc!==undefined? `<span class="grade-pill ${gradeTier(scoreToGrade(sc))}" style="cursor:pointer" onclick="editScore('${examSel}','${s.id}','${sub}')">${sc} (${scoreToGrade(sc)})</span>` : `<button class="btn btn-ghost btn-sm" onclick="editScore('${examSel}','${s.id}','${sub}')">+ Add</button>`}</td>`;
+      }).join('')}<td><b>${avg}</b> <span class="chip ${gradeTier(scoreToGrade(avg))}" style="margin-left:4px;">${scoreToGrade(avg)}</span></td></tr>`;
+    }).join('')}
+    </tbody></table>
+  </div>` : `<div class="panel">${emptyRow('No exams created for this class yet. Click "+ New Exam" to begin.')}</div>`}
+  `;
+}
+function editScore(examId, studentId, subject){
+  const school = mySchool(); const exam = school.exams[examId];
+  const current = (exam.results[studentId]||{})[subject] || '';
+  openModal(`
+    <div class="modal-head"><h3>Enter Score</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Subject</label><input value="${subject}" disabled></div>
+      <div class="field"><label>Score (0-100)</label><input id="mScore" type="number" min="0" max="100" value="${current}"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveScore('${examId}','${studentId}','${subject}')">Save</button></div>`);
+}
+function saveScore(examId, studentId, subject){
+  const school = mySchool(); const exam = school.exams[examId];
+  const val = Math.max(0, Math.min(100, parseInt(document.getElementById('mScore').value)||0));
+  if(!exam.results[studentId]) exam.results[studentId] = {};
+  exam.results[studentId][subject] = val;
+  saveDB(); closeModal(); toast('Score saved','ok');
+  (session.role==='admin'?renderAdminGrades:renderTeacherGrades)(document.getElementById('pageContent'));
+}
+function openExamModal(){
+  const school = mySchool();
+  openModal(`
+    <div class="modal-head"><h3>New Exam</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Exam Name</label><input id="mExName" placeholder="e.g. Peperiksaan Akhir Tahun"></div>
+      <div class="field"><label>Term</label><input id="mExTerm" placeholder="e.g. Term 3"></div>
+      <div class="field"><label>Class</label><select id="mExClass">${Object.values(school.classes).map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveExam()">Create Exam</button></div>`);
+}
+function saveExam(){
+  const school = mySchool();
+  const name = document.getElementById('mExName').value.trim();
+  if(!name){ toast('Exam name required','err'); return; }
+  const classId = document.getElementById('mExClass').value;
+  const nid = uid('ex');
+  school.exams[nid] = {name, term:document.getElementById('mExTerm').value.trim()||'Term', classId, results:{}};
+  examClassSel = classId; examSel = nid;
+  saveDB(); closeModal(); toast('Exam created','ok');
+  renderAdminGrades(document.getElementById('pageContent'));
+}
+</script>
+<script>
+/* ============================================================
+   ADMIN — TIMETABLE
+   ============================================================ */
+let ttClassSel = null;
+function renderAdminTimetable(el){
+  const school = mySchool();
+  const classes = Object.values(school.classes);
+  if(!ttClassSel) ttClassSel = classes[0] && classes[0].id;
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_timetable')}</h1><div class="sub">Weekly class schedules</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openTimetableEditor('${ttClassSel}')">Edit Timetable</button></div></div>
+  <div class="tabs">${classes.map(c=>`<div class="tab ${ttClassSel===c.id?'active':''}" onclick="ttClassSel='${c.id}'; renderAdminTimetable(document.getElementById('pageContent'))">${c.name}</div>`).join('')}</div>
+  <div class="panel">${renderTimetableGrid(school.timetable[ttClassSel])}</div>`;
+}
+function renderTimetableGrid(days){
+  if(!days || !days.length) return emptyRow('No timetable set for this class yet.');
+  const times = days[0].periods.map(p=>p.time);
+  let html = `<div class="tt-grid"><div class="tt-cell head"></div>${days.map(d=>`<div class="tt-cell head">${d.day}</div>`).join('')}`;
+  times.forEach((time,i)=>{
+    html += `<div class="tt-cell time">${time}</div>`;
+    days.forEach(d=>{ const p = d.periods[i]; html += `<div class="tt-cell ${p?'filled':''}">${p?p.subject:'—'}</div>`; });
+  });
+  html += `</div>`;
+  return html;
+}
+function openTimetableEditor(classId){
+  const school = mySchool();
+  const days = school.timetable[classId] || [{day:'Mon',periods:[]},{day:'Tue',periods:[]},{day:'Wed',periods:[]},{day:'Thu',periods:[]},{day:'Fri',periods:[]}];
+  const maxP = Math.max(5, ...days.map(d=>d.periods.length));
+  let rows = '';
+  for(let i=0;i<maxP;i++){
+    rows += `<div class="field-row" style="grid-template-columns:90px repeat(5,1fr); margin-bottom:8px;">
+      <input placeholder="Time" value="${days[0].periods[i]?days[0].periods[i].time:''}" id="ttTime${i}" style="padding:8px; border:1.5px solid var(--border); border-radius:8px; font-size:12px;">
+      ${days.map((d,di)=>`<input placeholder="Subject" value="${d.periods[i]?d.periods[i].subject:''}" id="ttSub${di}_${i}" style="padding:8px; border:1.5px solid var(--border); border-radius:8px; font-size:12px;">`).join('')}
+    </div>`;
+  }
+  openModal(`
+    <div class="modal-head"><h3>Edit Timetable — ${school.classes[classId].name}</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field-row" style="grid-template-columns:90px repeat(5,1fr); margin-bottom:8px; font-size:11px; font-weight:700; color:var(--muted-2); text-transform:uppercase;">
+        <div></div>${days.map(d=>`<div>${d.day}</div>`).join('')}
+      </div>
+      ${rows}
+      <button class="btn btn-ghost btn-sm" onclick="alert('Add more periods by editing directly, or contact support.')" style="display:none;"></button>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveTimetable('${classId}',${maxP})">Save Timetable</button></div>`, true);
+}
+function saveTimetable(classId, rows){
+  const school = mySchool();
+  const days = ['Mon','Tue','Wed','Thu','Fri'].map((day,di)=>{
+    const periods = [];
+    for(let i=0;i<rows;i++){
+      const time = document.getElementById('ttTime'+i).value.trim();
+      const subject = document.getElementById('ttSub'+di+'_'+i).value.trim();
+      if(time && subject) periods.push({time,subject});
+    }
+    return {day, periods};
+  });
+  school.timetable[classId] = days;
+  saveDB(); closeModal(); toast('Timetable saved','ok');
+  renderAdminTimetable(document.getElementById('pageContent'));
+}
+
+/* ============================================================
+   ADMIN — FEES & BILLING
+   ============================================================ */
+let feeFilter = 'all';
+function renderAdminFees(el){
+  const school = mySchool();
+  const cur = school.currency==='SGD'?'S$':'RM';
+  let fees = Object.entries(school.fees);
+  if(feeFilter!=='all') fees = fees.filter(([id,f])=>f.status===feeFilter);
+  const totalCollected = Object.values(school.fees).filter(f=>f.status==='paid').reduce((a,f)=>a+f.amount,0);
+  const totalOutstanding = Object.values(school.fees).filter(f=>f.status!=='paid').reduce((a,f)=>a+f.amount,0);
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_fees')}</h1><div class="sub">Track school fees, textbook fees and payment status</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openFeeModal()">+ Add Fee Item</button></div></div>
+  <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+    <div class="kpi"><div class="kicon" style="background:var(--green-bg);color:var(--green)">✓</div><div><div class="kval">${cur} ${totalCollected.toLocaleString()}</div><div class="klabel">Collected</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--red-bg);color:var(--red)">!</div><div><div class="kval">${cur} ${totalOutstanding.toLocaleString()}</div><div class="klabel">Outstanding</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--sky-bg);color:var(--sky)">🧾</div><div><div class="kval">${Object.keys(school.fees).length}</div><div class="klabel">Total Fee Items</div></div></div>
+  </div>
+  <div class="panel">
+    <div class="search-bar">
+      <select onchange="feeFilter=this.value; renderAdminFees(document.getElementById('pageContent'))">
+        <option value="all">All Status</option><option value="paid" ${feeFilter==='paid'?'selected':''}>Paid</option><option value="pending" ${feeFilter==='pending'?'selected':''}>Pending</option>
+      </select>
+    </div>
+    <table class="data-table"><thead><tr><th>Student</th><th>Item</th><th>Amount</th><th>Due Date</th><th>Status</th><th></th></tr></thead><tbody>
+    ${fees.map(([id,f])=>{
+      const s = school.students[f.studentId];
+      return `<tr><td><b>${s?s.name:'—'}</b></td><td>${f.item}</td><td>${cur} ${f.amount}</td><td>${fmtDate(f.dueDate)}</td>
+      <td><span class="chip ${f.status==='paid'?'green':'red'}">${f.status}</span></td>
+      <td style="text-align:right;">${f.status!=='paid'?`<button class="btn btn-ghost btn-sm" onclick="markFeePaid('${id}')">Mark Paid</button>`:''}</td></tr>`;
+    }).join('') || `<tr><td colspan="6">${emptyRow('No fee records found.')}</td></tr>`}
+    </tbody></table>
+  </div>`;
+}
+function markFeePaid(id){ mySchool().fees[id].status='paid'; saveDB(); toast('Marked as paid','ok'); renderAdminFees(document.getElementById('pageContent')); }
+function openFeeModal(){
+  const school = mySchool();
+  openModal(`
+    <div class="modal-head"><h3>Add Fee Item</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Student</label><select id="mFeeStu">${Object.values(school.students).map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+      <div class="field"><label>Fee Item</label><input id="mFeeItem" placeholder="e.g. Term 3 School Fee"></div>
+      <div class="field-row">
+        <div class="field"><label>Amount (${school.currency})</label><input id="mFeeAmount" type="number" placeholder="120"></div>
+        <div class="field"><label>Due Date</label><input id="mFeeDue" type="date" value="${todayKey(10)}"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveFee()">Add Fee</button></div>`);
+}
+function saveFee(){
+  const school = mySchool();
+  const studentId = document.getElementById('mFeeStu').value;
+  const item = document.getElementById('mFeeItem').value.trim();
+  const amount = parseFloat(document.getElementById('mFeeAmount').value)||0;
+  if(!item||!amount){ toast('Item and amount required','err'); return; }
+  school.fees[uid('fee')] = {studentId, item, amount, currency:school.currency, status:'pending', dueDate:document.getElementById('mFeeDue').value};
+  saveDB(); closeModal(); toast('Fee item added','ok'); renderAdminFees(document.getElementById('pageContent'));
+}
+</script>
+<script>
+/* ============================================================
+   ADMIN — ANNOUNCEMENTS
+   ============================================================ */
+function renderAdminAnnouncements(el){
+  const school = mySchool();
+  const list = Object.entries(school.announcements).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_announce')}</h1><div class="sub">Post updates to the whole school or specific classes</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openAnnModal()">+ New Announcement</button></div></div>
+  ${list.map(([id,a])=>`
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--navy-3); margin-bottom:4px;">${a.title}</div>
+          <div style="font-size:12px; color:var(--muted-2); margin-bottom:10px;">${fmtDate(a.date)} · ${a.author} · <span class="chip ${a.audience==='all'?'sky':'amber'}">${a.audience==='all'?'Whole School':school.classes[a.audience.split(':')[1]]?.name||'Class'}</span></div>
+          <div style="font-size:13.5px; color:var(--muted); line-height:1.6;">${a.body}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteAnn('${id}')">Delete</button>
+      </div>
+    </div>`).join('') || `<div class="panel">${emptyRow('No announcements posted yet.')}</div>`}
+  `;
+}
+function openAnnModal(){
+  const school = mySchool();
+  openModal(`
+    <div class="modal-head"><h3>New Announcement</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Title</label><input id="mAnnTitle" placeholder="e.g. School Closed for Public Holiday"></div>
+      <div class="field"><label>Message</label><textarea id="mAnnBody" rows="4" placeholder="Write your announcement..."></textarea></div>
+      <div class="field"><label>Audience</label><select id="mAnnAudience"><option value="all">Whole School</option>
+        ${Object.values(school.classes).map(c=>`<option value="class:${c.id}">${c.name} only</option>`).join('')}</select></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveAnn()">Post Announcement</button></div>`);
+}
+function saveAnn(){
+  const school = mySchool();
+  const title = document.getElementById('mAnnTitle').value.trim();
+  const body = document.getElementById('mAnnBody').value.trim();
+  if(!title||!body){ toast('Title and message required','err'); return; }
+  school.announcements[uid('ann')] = {title, body, audience:document.getElementById('mAnnAudience').value, date:todayKey(0), author:session.name};
+  saveDB(); closeModal(); toast('Announcement posted','ok');
+  router();
+}
+function deleteAnn(id){ delete mySchool().announcements[id]; saveDB(); toast('Announcement deleted','ok'); router(); }
+
+/* ============================================================
+   ADMIN — SETTINGS
+   ============================================================ */
+let settingsTab = 'profile';
+function renderAdminSettings(el){
+  const school = mySchool();
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_settings')}</h1><div class="sub">School profile, subjects and grading configuration</div></div></div>
+  <div class="tabs">
+    <div class="tab ${settingsTab==='profile'?'active':''}" onclick="settingsTab='profile'; renderAdminSettings(document.getElementById('pageContent'))">School Profile</div>
+    <div class="tab ${settingsTab==='subjects'?'active':''}" onclick="settingsTab='subjects'; renderAdminSettings(document.getElementById('pageContent'))">Subjects</div>
+    <div class="tab ${settingsTab==='grading'?'active':''}" onclick="settingsTab='grading'; renderAdminSettings(document.getElementById('pageContent'))">Grading Scale</div>
+    <div class="tab ${settingsTab==='billing'?'active':''}" onclick="settingsTab='billing'; renderAdminSettings(document.getElementById('pageContent'))">Billing</div>
+  </div>
+  <div class="panel">
+  ${settingsTab==='profile'?`
+    <div class="field"><label>School Name</label><input id="mSetName" value="${school.name}"></div>
+    <div class="field-row">
+      <div class="field"><label>Level</label><select id="mSetLevel">
+        <option value="primary" ${school.level==='primary'?'selected':''}>${t('lv1')}</option>
+        <option value="secondary" ${school.level==='secondary'?'selected':''}>${t('lv2')}</option>
+        <option value="high" ${school.level==='high'?'selected':''}>${t('lv3')}</option>
+        <option value="combined" ${school.level==='combined'?'selected':''}>${t('lv_combined')}</option>
+      </select></div>
+      <div class="field"><label>Country</label><select id="mSetCountry"><option value="MY" ${school.country==='MY'?'selected':''}>Malaysia</option><option value="SG" ${school.country==='SG'?'selected':''}>Singapore</option></select></div>
+    </div>
+    <div class="field"><label>Address</label><textarea id="mSetAddr" rows="2">${school.address||''}</textarea></div>
+    <button class="btn btn-primary" onclick="saveSchoolProfile()">Save Changes</button>
+  `:''}
+  ${settingsTab==='subjects'?`
+    <div class="field"><label>Subjects (comma separated)</label><textarea id="mSetSubjects" rows="3">${school.subjects.join(', ')}</textarea></div>
+    <button class="btn btn-primary" onclick="saveSubjects()">Save Subjects</button>
+  `:''}
+  ${settingsTab==='grading'?`
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Default grading scale used across report cards. (Configurable bands coming soon — currently standard A+ to F.)</p>
+    <table class="data-table"><thead><tr><th>Grade</th><th>Minimum Score</th></tr></thead><tbody>
+    ${GRADE_SCALE.map(g=>`<tr><td><span class="grade-pill ${gradeTier(g.grade)}">${g.grade}</span></td><td>${g.min}%</td></tr>`).join('')}
+    </tbody></table>
+  `:''}
+  ${settingsTab==='billing'?`
+    <div class="stamp gold md" style="margin-bottom:16px;"><b>${school.plan}</b><span>Plan</span></div>
+    <p style="font-size:13px; color:var(--muted);">Subscription status: <span class="chip ${school.subscriptionStatus==='active'?'green':'amber'}">${school.subscriptionStatus}</span></p>
+    <p style="font-size:12.5px; color:var(--muted-2); margin-top:10px;">Manage billing, upgrade plans, and payment methods (DuitNow / card) here once payment integration is connected.</p>
+  `:''}
+  </div>`;
+}
+function saveSchoolProfile(){
+  const school = mySchool();
+  school.name = document.getElementById('mSetName').value.trim() || school.name;
+  school.level = document.getElementById('mSetLevel').value;
+  school.country = document.getElementById('mSetCountry').value;
+  school.currency = school.country==='SG'?'SGD':'MYR';
+  school.address = document.getElementById('mSetAddr').value.trim();
+  saveDB(); toast('School profile updated','ok'); enterApp();
+}
+function saveSubjects(){
+  const school = mySchool();
+  school.subjects = document.getElementById('mSetSubjects').value.split(',').map(s=>s.trim()).filter(Boolean);
+  saveDB(); toast('Subjects updated','ok');
+}
+</script>
+<script>
+/* ============================================================
+   TEACHER PORTAL
+   ============================================================ */
+function myTeacher(){ return mySchool().teachers[session.teacherId]; }
+function myTeachingClasses(){
+  const school = mySchool(); const tc = myTeacher();
+  return Object.values(school.classes).filter(c=>c.teacherId===tc.id);
+}
+function renderTeacherClasses(el){
+  const school = mySchool(); const tc = myTeacher();
+  const classes = myTeachingClasses();
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_myclasses')}</h1><div class="sub">Welcome back, ${tc?tc.name:session.name}</div></div></div>
+  <div class="grid-3">
+  ${classes.map(c=>{
+    const n = Object.values(school.students).filter(s=>s.classId===c.id).length;
+    const rate = attendanceRateForClass(school,c.id,10);
+    return `<div class="feature-card">
+      <div class="fi" style="background:var(--sky-bg); color:var(--sky);">🏫</div>
+      <h3>${c.name}</h3>
+      <p>${n} students · ${rate}% attendance (10d)</p>
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button class="btn btn-ghost btn-sm" onclick="navTo('attendance')">Take Attendance</button>
+        <button class="btn btn-ghost btn-sm" onclick="navTo('grades')">Enter Grades</button>
+      </div>
+    </div>`;
+  }).join('') || `<div class="empty-state" style="grid-column:1/-1;">${emptyRow('No classes assigned to you yet. Contact your school admin.')}</div>`}
+  </div>
+  <div class="panel" style="margin-top:20px;">
+    <h3>Subjects You Teach</h3>
+    <div>${(tc&&tc.subjects||[]).map(s=>`<span class="chip sky" style="margin:0 6px 6px 0;">${s}</span>`).join('') || '—'}</div>
+  </div>`;
+}
+
+/* ---------- teacher attendance (take) ---------- */
+let teacherAttDate = todayKey(0);
+function renderTeacherAttendance(el){
+  const school = mySchool();
+  const classes = myTeachingClasses();
+  const classId = classes[0] && classes[0].id;
+  if(!classId){ el.innerHTML = emptyRow('No class assigned.'); return; }
+  const students = Object.values(school.students).filter(s=>s.classId===classId);
+  if(!school.attendance[teacherAttDate]) school.attendance[teacherAttDate] = {};
+  if(!school.attendance[teacherAttDate][classId]) school.attendance[teacherAttDate][classId] = {};
+  const rec = school.attendance[teacherAttDate][classId];
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_attendance')}</h1><div class="sub">${school.classes[classId].name} — mark today's attendance</div></div>
+    <div class="actions"><input type="date" value="${teacherAttDate}" onchange="teacherAttDate=this.value; renderTeacherAttendance(document.getElementById('pageContent'))" style="padding:9px 13px; border:1.5px solid var(--border); border-radius:9px;">
+    <button class="btn btn-primary" onclick="saveDB(); toast('Attendance saved','ok')">Save</button></div></div>
+  <div class="panel"><div class="att-grid">
+  ${students.map(s=>{
+    const status = rec[s.id]||'present';
+    return `<div class="att-item"><span class="name">${s.name}</span>
+      <div class="att-status">
+        <button class="p ${status==='present'?'on':''}" onclick="setAtt('${classId}','${s.id}','present')">P</button>
+        <button class="l ${status==='late'?'on':''}" onclick="setAtt('${classId}','${s.id}','late')">L</button>
+        <button class="a ${status==='absent'?'on':''}" onclick="setAtt('${classId}','${s.id}','absent')">A</button>
+      </div></div>`;
+  }).join('')}
+  </div></div>`;
+}
+function setAtt(classId, studentId, status){
+  const school = mySchool();
+  school.attendance[teacherAttDate][classId][studentId] = status;
+  renderTeacherAttendance(document.getElementById('pageContent'));
+}
+
+/* ---------- teacher grades ---------- */
+function renderTeacherGrades(el){
+  const school = mySchool();
+  const classes = myTeachingClasses();
+  const classId = classes[0] && classes[0].id;
+  if(!classId){ el.innerHTML = emptyRow('No class assigned.'); return; }
+  examClassSel = classId;
+  const exams = Object.entries(school.exams).filter(([id,e])=>e.classId===classId);
+  if(!examSel || !school.exams[examSel] || school.exams[examSel].classId!==classId) examSel = exams.length?exams[0][0]:null;
+  if(!examSel){ el.innerHTML = `<div class="page-head"><div><h1>${t('nav_grades')}</h1></div><div class="actions"><button class="btn btn-primary" onclick="openExamModal()">+ New Exam</button></div></div><div class="panel">${emptyRow('No exams yet for your class.')}</div>`; return; }
+  const exam = school.exams[examSel];
+  const classStudents = Object.values(school.students).filter(s=>s.classId===classId);
+  const tc = myTeacher();
+  const teachSubjects = tc.subjects && tc.subjects.length ? tc.subjects : school.subjects;
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_grades')}</h1><div class="sub">${school.classes[classId].name} — ${exam.name} (${exam.term})</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openExamModal()">+ New Exam</button></div></div>
+  ${exams.length>1?`<div class="search-bar"><select onchange="examSel=this.value; renderTeacherGrades(document.getElementById('pageContent'))">${exams.map(([id,e])=>`<option value="${id}" ${examSel===id?'selected':''}>${e.name}</option>`).join('')}</select></div>`:''}
+  <div class="panel">
+    <table class="data-table"><thead><tr><th>Student</th>${teachSubjects.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>
+    ${classStudents.map(s=>{
+      const res = exam.results[s.id] || {};
+      return `<tr><td><b>${s.name}</b></td>${teachSubjects.map(sub=>{
+        const sc = res[sub];
+        return `<td>${sc!==undefined? `<span class="grade-pill ${gradeTier(scoreToGrade(sc))}" style="cursor:pointer" onclick="editScore('${examSel}','${s.id}','${sub}')">${sc} (${scoreToGrade(sc)})</span>` : `<button class="btn btn-ghost btn-sm" onclick="editScore('${examSel}','${s.id}','${sub}')">+ Add</button>`}</td>`;
+      }).join('')}</tr>`;
+    }).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+/* ---------- teacher homework ---------- */
+function renderTeacherHomework(el){
+  const school = mySchool();
+  const classId = myTeachingClasses()[0] && myTeachingClasses()[0].id;
+  const list = Object.entries(school.homework).filter(([id,h])=>h.classId===classId).sort((a,b)=>a[1].dueDate.localeCompare(b[1].dueDate));
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_homework')}</h1><div class="sub">Assignments for ${classId?school.classes[classId].name:'—'}</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openHwModal('${classId}')">+ Assign Homework</button></div></div>
+  ${list.map(([id,h])=>`
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div><span class="chip sky" style="margin-bottom:8px; display:inline-block;">${h.subject}</span>
+          <div style="font-weight:700; font-size:15px; color:var(--navy-3); margin-bottom:4px;">${h.title}</div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:6px;">${h.desc}</div>
+          <div style="font-size:12px; color:var(--muted-2);">Due ${fmtDate(h.dueDate)}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteHw('${id}')">Delete</button>
+      </div>
+    </div>`).join('') || `<div class="panel">${emptyRow('No homework assigned yet.')}</div>`}`;
+}
+function openHwModal(classId){
+  const school = mySchool(); const tc = myTeacher();
+  openModal(`
+    <div class="modal-head"><h3>Assign Homework</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Subject</label><select id="mHwSubject">${(tc.subjects.length?tc.subjects:school.subjects).map(s=>`<option>${s}</option>`).join('')}</select></div>
+      <div class="field"><label>Title</label><input id="mHwTitle" placeholder="e.g. Chapter 5 Exercises"></div>
+      <div class="field"><label>Description</label><textarea id="mHwDesc" rows="3"></textarea></div>
+      <div class="field"><label>Due Date</label><input id="mHwDue" type="date" value="${todayKey(3)}"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveHw('${classId}')">Assign</button></div>`);
+}
+function saveHw(classId){
+  const school = mySchool();
+  const title = document.getElementById('mHwTitle').value.trim();
+  if(!title){ toast('Title required','err'); return; }
+  school.homework[uid('hw')] = {classId, subject:document.getElementById('mHwSubject').value, title, desc:document.getElementById('mHwDesc').value.trim(), dueDate:document.getElementById('mHwDue').value, postedBy:session.teacherId};
+  saveDB(); closeModal(); toast('Homework assigned','ok'); renderTeacherHomework(document.getElementById('pageContent'));
+}
+function deleteHw(id){ delete mySchool().homework[id]; saveDB(); toast('Homework removed','ok'); renderTeacherHomework(document.getElementById('pageContent')); }
+
+/* ---------- teacher announcements ---------- */
+function renderTeacherAnnouncements(el){
+  const school = mySchool();
+  const classId = myTeachingClasses()[0] && myTeachingClasses()[0].id;
+  const list = Object.entries(school.announcements).filter(([id,a])=>a.audience==='all'||a.audience==='class:'+classId).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_announce')}</h1><div class="sub">School-wide and class updates</div></div>
+    <div class="actions"><button class="btn btn-primary" onclick="openTeacherAnnModal('${classId}')">+ Post to My Class</button></div></div>
+  ${list.map(([id,a])=>`
+    <div class="panel"><div style="font-weight:700; font-size:15px; color:var(--navy-3); margin-bottom:4px;">${a.title}</div>
+    <div style="font-size:12px; color:var(--muted-2); margin-bottom:10px;">${fmtDate(a.date)} · ${a.author} · <span class="chip ${a.audience==='all'?'sky':'amber'}">${a.audience==='all'?'Whole School':'My Class'}</span></div>
+    <div style="font-size:13.5px; color:var(--muted); line-height:1.6;">${a.body}</div></div>`).join('') || `<div class="panel">${emptyRow('No announcements yet.')}</div>`}`;
+}
+function openTeacherAnnModal(classId){
+  openModal(`
+    <div class="modal-head"><h3>Post to ${mySchool().classes[classId].name}</h3><button onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Title</label><input id="mAnnTitle" placeholder="e.g. Bring your art supplies tomorrow"></div>
+      <div class="field"><label>Message</label><textarea id="mAnnBody" rows="4"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveTeacherAnn('${classId}')">Post</button></div>`);
+}
+function saveTeacherAnn(classId){
+  const title = document.getElementById('mAnnTitle').value.trim();
+  const body = document.getElementById('mAnnBody').value.trim();
+  if(!title||!body){ toast('Title and message required','err'); return; }
+  mySchool().announcements[uid('ann')] = {title, body, audience:'class:'+classId, date:todayKey(0), author:session.name};
+  saveDB(); closeModal(); toast('Posted to class','ok'); renderTeacherAnnouncements(document.getElementById('pageContent'));
+}
+
+/* ---------- teacher timetable ---------- */
+function renderTeacherTimetable(el){
+  const school = mySchool();
+  const classId = myTeachingClasses()[0] && myTeachingClasses()[0].id;
+  el.innerHTML = `<div class="page-head"><div><h1>${t('nav_timetable')}</h1><div class="sub">${classId?school.classes[classId].name:'—'}</div></div></div>
+  <div class="panel">${classId?renderTimetableGrid(school.timetable[classId]):emptyRow('No class assigned.')}</div>`;
+}
+</script>
+<script>
+/* ============================================================
+   STUDENT PORTAL
+   ============================================================ */
+function myStudent(){ return mySchool().students[session.studentId]; }
+function renderStudentProfile(el){
+  const school = mySchool(); const s = myStudent(); const c = school.classes[s.classId];
+  const rate = attendanceRateForClass(school, s.classId, 30);
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_profile')}</h1><div class="sub">${school.name}</div></div></div>
+  <div class="two-col">
+    <div class="panel">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+        <div class="avatar" style="width:60px; height:60px; font-size:20px; border-radius:16px;">${s.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+        <div><h3 style="font-size:18px;">${s.name}</h3><div style="font-size:13px; color:var(--muted);">${c.name} · ${s.studentNo}</div></div>
+      </div>
+      <div class="rc-row"><span>Gender</span><b>${s.gender==='M'?'Male':'Female'}</b></div>
+      <div class="rc-row"><span>Class</span><b>${c.name}</b></div>
+      <div class="rc-row"><span>Parent / Guardian</span><b>${s.parentName}</b></div>
+      <div class="rc-row"><span>Contact</span><b>${s.parentPhone}</b></div>
+      <div class="rc-row" style="border-bottom:none;"><span>Email</span><b>${s.parentEmail}</b></div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+      <div class="stamp gold" style="margin-bottom:14px;"><b>${rate}%</b><span>${t('rc_attendance')}</span></div>
+      <p style="font-size:12.5px; color:var(--muted); max-width:200px;">Your attendance rate over the last 30 school days. Keep it up!</p>
+    </div>
+  </div>`;
+}
+function renderStudentReportCard(el){
+  const school = mySchool(); const s = myStudent();
+  const exams = Object.entries(school.exams).filter(([id,e])=>e.classId===s.classId);
+  el.innerHTML = `<div class="page-head"><div><h1>${t('nav_reportcard')}</h1><div class="sub">${s.name} · ${school.classes[s.classId].name}</div></div></div>`;
+  if(!exams.length){ el.innerHTML += `<div class="panel">${emptyRow('No exam results published yet.')}</div>`; return; }
+  exams.forEach(([id,exam])=>{
+    const res = exam.results[s.id] || {};
+    const scores = Object.values(res);
+    const avg = scores.length? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+    el.innerHTML += `
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div><h3 style="font-size:16px;">${exam.name}</h3><div style="font-size:12px; color:var(--muted-2);">${exam.term}</div></div>
+        <div class="stamp ${gradeTier(scoreToGrade(avg))==='a'?'green':'gold'} sm"><b>${scoreToGrade(avg)}</b><span>${t('rc_overall')}</span></div>
+      </div>
+      <div class="rc-subject-row head"><span>Subject</span><span>Score</span><span>Grade</span><span>Progress</span></div>
+      ${school.subjects.map(sub=>{
+        const sc = res[sub]; if(sc===undefined) return '';
+        const g = scoreToGrade(sc);
+        return `<div class="rc-subject-row"><span>${sub}</span><span class="mono">${sc}</span><span class="grade-pill ${gradeTier(g)}">${g}</span>
+        <span class="progress-bar"><div style="width:${sc}%; background:${gradeTier(g)==='a'?'var(--green)':gradeTier(g)==='b'?'var(--sky)':'var(--amber)'};"></div></span></div>`;
+      }).join('')}
+    </div>`;
+  });
+}
+function renderStudentAttendance(el){
+  const school = mySchool(); const s = myStudent();
+  const days = Object.keys(school.attendance).sort().slice(-20).reverse();
+  const rate30 = attendanceRateForClass(school, s.classId, 30);
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t('nav_attendance')}</h1><div class="sub">Your attendance record</div></div></div>
+  <div class="kpi-row" style="grid-template-columns:repeat(2,1fr);">
+    <div class="kpi"><div class="kicon" style="background:var(--green-bg);color:var(--green)">✓</div><div><div class="kval">${rate30}%</div><div class="klabel">Last 30 school days</div></div></div>
+    <div class="kpi"><div class="kicon" style="background:var(--gold-2);color:var(--navy-3)">🔥</div><div><div class="kval">${computeStreak(school,s)}</div><div class="klabel">Day present streak</div></div></div>
+  </div>
+  <div class="panel"><table class="data-table"><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>
+  ${days.map(d=>{ const st = (school.attendance[d][s.classId]||{})[s.id]; if(!st) return ''; 
+    return `<tr><td>${fmtDate(d)}</td><td><span class="chip ${st==='present'?'green':st==='late'?'amber':'red'}">${st}</span></td></tr>`; }).join('')}
+  </tbody></table></div>`;
+}
+function computeStreak(school, s){
+  const days = Object.keys(school.attendance).sort().reverse(); let streak=0;
+  for(const d of days){ const st=(school.attendance[d][s.classId]||{})[s.id]; if(st==='present'||st==='late') streak++; else if(st==='absent') break; }
+  return streak;
+}
+function renderStudentTimetable(el){
+  const school = mySchool(); const s = myStudent();
+  el.innerHTML = `<div class="page-head"><div><h1>${t('nav_timetable')}</h1><div class="sub">${school.classes[s.classId].name}</div></div></div>
+  <div class="panel">${renderTimetableGrid(school.timetable[s.classId])}</div>`;
+}
+function renderStudentHomework(el){
+  const school = mySchool(); const s = myStudent();
+  const list = Object.entries(school.homework).filter(([id,h])=>h.classId===s.classId).sort((a,b)=>a[1].dueDate.localeCompare(b[1].dueDate));
+  el.innerHTML = `<div class="page-head"><div><h1>${t('nav_homework')}</h1><div class="sub">Assignments for your class</div></div></div>
+  ${list.map(([id,h])=>{
+    const overdue = h.dueDate < todayKey(0);
+    return `<div class="panel"><span class="chip sky" style="margin-bottom:8px; display:inline-block;">${h.subject}</span>
+    <div style="font-weight:700; font-size:15px; color:var(--navy-3); margin-bottom:4px;">${h.title}</div>
+    <div style="font-size:13px; color:var(--muted); margin-bottom:6px;">${h.desc}</div>
+    <div style="font-size:12px;"><span class="chip ${overdue?'red':'amber'}">Due ${fmtDate(h.dueDate)}</span></div></div>`;
+  }).join('') || `<div class="panel">${emptyRow('No homework assigned. Enjoy your day!')}</div>`}`;
+}
+function renderStudentAnnouncements(el){
+  const school = mySchool(); const s = myStudent();
+  const list = Object.entries(school.announcements).filter(([id,a])=>a.audience==='all'||a.audience==='class:'+s.classId).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+  el.innerHTML = `<div class="page-head"><div><h1>${t('nav_announce')}</h1><div class="sub">Stay up to date with your school</div></div></div>
+  ${list.map(([id,a])=>`<div class="panel"><div style="font-weight:700; font-size:15px; color:var(--navy-3); margin-bottom:4px;">${a.title}</div>
+  <div style="font-size:12px; color:var(--muted-2); margin-bottom:10px;">${fmtDate(a.date)} · ${a.author}</div>
+  <div style="font-size:13.5px; color:var(--muted); line-height:1.6;">${a.body}</div></div>`).join('') || `<div class="panel">${emptyRow('No announcements yet.')}</div>`}`;
+}
+</script>
+<script>
+/* ============================================================
+   MARKETING CONTENT (feature grid / pricing) + AI BOT + INIT
+   ============================================================ */
+const FEATURES = [
+  {ic:'🎓', bg:'var(--sky-bg)', c:'var(--sky)', title:{en:'Student Records',bm:'Rekod Pelajar',zh:'学生档案'}, desc:{en:'Centralised student profiles, parent contacts and class assignments.',bm:'Profil pelajar berpusat, kenalan ibu bapa dan penempatan kelas.',zh:'集中管理学生档案、家长联系方式与班级分配。'}},
+  {ic:'🗓️', bg:'var(--green-bg)', c:'var(--green)', title:{en:'Attendance Tracking',bm:'Penjejakan Kehadiran',zh:'考勤跟踪'}, desc:{en:'Teachers mark attendance in seconds. Admins see school-wide trends instantly.',bm:'Guru tandakan kehadiran dalam beberapa saat. Admin lihat trend sekolah serta-merta.',zh:'教师几秒内完成考勤登记，管理员实时查看全校趋势。'}},
+  {ic:'📝', bg:'var(--amber-bg)', c:'var(--amber)', title:{en:'Grades & Report Cards',bm:'Gred & Kad Laporan',zh:'成绩与成绩单'}, desc:{en:'Enter exam scores per subject and generate clean digital report cards.',bm:'Masukkan skor peperiksaan setiap subjek dan jana kad laporan digital.',zh:'按科目录入考试成绩，自动生成清晰的电子成绩单。'}},
+  {ic:'🕐', bg:'var(--sky-bg)', c:'var(--sky)', title:{en:'Timetable Builder',bm:'Pembina Jadual Waktu',zh:'课程表编排'}, desc:{en:'Build weekly class timetables that students and teachers can view anytime.',bm:'Bina jadual waktu mingguan yang boleh dilihat pelajar dan guru bila-bila masa.',zh:'创建每周课程表，师生随时可查看。'}},
+  {ic:'💳', bg:'var(--green-bg)', c:'var(--green)', title:{en:'Fees & Billing',bm:'Yuran & Bil',zh:'学费与账单'}, desc:{en:'Track school fees, textbook fees and payment status per student in MYR/SGD.',bm:'Jejak yuran sekolah, yuran buku teks dan status bayaran setiap pelajar.',zh:'以马币/新币跟踪每位学生的学费、书本费及缴费状态。'}},
+  {ic:'📣', bg:'var(--amber-bg)', c:'var(--amber)', title:{en:'Announcements',bm:'Pengumuman',zh:'公告通知'}, desc:{en:'Post school-wide or class-specific updates that reach students instantly.',bm:'Siarkan kemas kini seluruh sekolah atau khusus kelas serta-merta.',zh:'发布全校或班级专属通知，学生即时收到。'}}
+];
+const TIERS = [
+  {name:'Starter', price:'RM99', pop:false, feats:{en:['Up to 100 students','1 class level','Admin + Teacher portal','Email support'],bm:['Sehingga 100 pelajar','1 peringkat kelas','Portal Admin + Guru','Sokongan e-mel'],zh:['最多100名学生','1个班级级别','管理员+教师门户','邮件支持']}},
+  {name:'Growth', price:'RM249', pop:true, feats:{en:['Up to 500 students','All school levels','Admin + Teacher + Student portals','Fees & billing module','Priority WhatsApp support'],bm:['Sehingga 500 pelajar','Semua peringkat sekolah','Portal Admin + Guru + Pelajar','Modul Yuran & Bil','Sokongan WhatsApp keutamaan'],zh:['最多500名学生','所有学校级别','管理员+教师+学生门户','学费与账单模块','优先WhatsApp支持']}},
+  {name:'Enterprise', price:'Custom', pop:false, feats:{en:['Unlimited students','Multi-branch support','Custom integrations','Dedicated account manager'],bm:['Pelajar tanpa had','Sokongan pelbagai cawangan','Integrasi tersuai','Pengurus akaun khusus'],zh:['学生人数不限','多分校支持','定制集成','专属客户经理']}}
+];
+function renderMarketingContent(){
+  const fg = document.getElementById('featureGrid'); if(!fg) return;
+  fg.innerHTML = FEATURES.map(f=>`<div class="feature-card"><div class="fi" style="background:${f.bg};color:${f.c};">${f.ic}</div><h3>${f.title[currentLang]}</h3><p>${f.desc[currentLang]}</p></div>`).join('');
+  const pg = document.getElementById('pricingGrid'); if(!pg) return;
+  pg.innerHTML = TIERS.map(tier=>`<div class="tier-card ${tier.pop?'pop':''}">${tier.pop?'<div class="tier-tag">Most Popular</div>':''}
+    <h3>${tier.name}</h3><div class="price">${tier.price}${tier.price!=='Custom'?'<span>/month</span>':''}</div>
+    <ul class="tier-list">${tier.feats[currentLang].map(x=>`<li>${x}</li>`).join('')}</ul>
+    <button class="btn ${tier.pop?'btn-gold':'btn-ghost'} btn-block" onclick="goAuth('signup')">${t('hero_cta1')}</button></div>`).join('');
+}
+
+/* ============================================================
+   AI ASSISTANT (chip-based helper, no external API)
+   ============================================================ */
+let aiOpen = false;
+const AI_TOPICS = [
+  {q:'How do I add a student?', a:'Go to Students in the sidebar, click "+ Add Student", fill in the details and class, then click Save.'},
+  {q:'How do I take attendance?', a:'Teachers: go to Attendance, pick the date, then tap P (present), L (late) or A (absent) for each student, then click Save.'},
+  {q:'How do I enter exam grades?', a:'Go to Grades & Exams, create an exam if needed, then click the "+ Add" button next to a subject to enter that score.'},
+  {q:'How do I post an announcement?', a:'Go to Announcements, click "+ New Announcement", choose whole-school or a specific class as the audience, then post.'},
+  {q:'How do I track fee payments?', a:'Go to Fees & Billing to see collected vs outstanding amounts, add new fee items, and mark fees as paid.'},
+  {q:'Can I switch languages?', a:'Yes! Use the EN / BM / 中文 switch in the top bar to change the interface language anytime.'}
+];
+function toggleAI(){
+  aiOpen = !aiOpen; document.getElementById('aiPanel').classList.toggle('active', aiOpen);
+  if(aiOpen && !document.getElementById('aiBody').dataset.init){
+    document.getElementById('aiBody').dataset.init='1';
+    aiPush('bot', "Hi! I'm your SmartSekolah assistant. Ask me anything about using the app, or tap a topic below.");
+    renderAiChips();
+  }
+}
+function renderAiChips(){
+  document.getElementById('aiChips').innerHTML = AI_TOPICS.map(x=>`<div class="ai-chip" onclick="aiAsk('${x.q.replace(/'/g,"\\'")}')">${x.q}</div>`).join('');
+}
+function aiPush(who, text){
+  const body = document.getElementById('aiBody');
+  const div = document.createElement('div'); div.className='ai-msg '+(who==='me'?'me':'bot'); div.textContent=text;
+  body.appendChild(div); body.scrollTop = body.scrollHeight;
+}
+function aiAsk(q){
+  aiPush('me', q);
+  const hit = AI_TOPICS.find(x=>x.q===q);
+  setTimeout(()=> aiPush('bot', hit? hit.a : "I'm not sure about that yet, but you can explore the sidebar modules or contact support."), 300);
+}
+function aiSend(){
+  const input = document.getElementById('aiInput'); const val = input.value.trim(); if(!val) return;
+  aiPush('me', val); input.value='';
+  const hit = AI_TOPICS.find(x=> val.toLowerCase().includes(x.q.toLowerCase().split(' ').slice(1,3).join(' ')));
+  setTimeout(()=> aiPush('bot', hit? hit.a : "Thanks for your question! Try one of the quick topics below, or check the relevant module in the sidebar."), 300);
+}
+
+/* ============================================================
+   BOOTSTRAP
+   ============================================================ */
+function bootstrap(){
+  document.querySelectorAll('[data-lang-btn]').forEach(b=>b.classList.toggle('active', b.dataset.langBtn===currentLang));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
+  renderMarketingContent();
+  if(session && DB.users[session.email]){
+    enterApp();
+  } else {
+    goLanding();
+  }
+}
+bootstrap();
+</script>
+</body></html>
